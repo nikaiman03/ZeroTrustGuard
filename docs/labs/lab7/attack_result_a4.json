@@ -1,0 +1,10 @@
+{
+  "id": "A4",
+  "attack": "dashboard cert with X-M2M-Origin Cbridge (x5)",
+  "expected": "cse_origin_mismatch + auth-bruteforce",
+  "start": "2026-12-16T14:00:29Z",
+  "event_ttd_s": 0.9,
+  "alert_ttd_s": 0.9,
+  "alert_time": "2026-12-16T14:00:30.57Z",
+  "detail": "5 failures in 60 s (cse_origin_mismatch)"
+}

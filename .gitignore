@@ -1,0 +1,42 @@
+# ---------- secrets & key material ----------
+# never commit real credentials / private keys / certificates with keys
+firmware/secrets.h
+firmware/certs.h
+*.key
+*.pem
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
+secrets.h
+certs.h
+
+# ---------- build output ----------
+build/
+*/build/
+build_*/
+*.bin
+*.elf
+*.map
+*.o
+*.a
+*.pyc
+__pycache__/
+node_modules/
+dist/
+
+# ---------- local / browser / OS ----------
+chrome-profile*/
+chrome-prof*/
+*.log
+*.pid
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- large media not needed in the repo ----------
+*.mp4
+*.mov
+*.avi
+*.mkv

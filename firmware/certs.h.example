@@ -1,0 +1,23 @@
+#pragma once
+// ===== ZeroTrustGuard - ESP32 certificate material (EXAMPLE) =====
+// Copy this file to certs.h and paste your own CA certificate, client
+// certificate and client private key (generated from your own PKI).
+// The real certs.h contains a PRIVATE KEY and must NEVER be committed.
+
+static const char CA_CERT[] PROGMEM = R"CERT(
+-----BEGIN CERTIFICATE-----
+PASTE_YOUR_CA_CERTIFICATE_HERE
+-----END CERTIFICATE-----
+)CERT";
+
+static const char CLIENT_CERT[] PROGMEM = R"CERT(
+-----BEGIN CERTIFICATE-----
+PASTE_YOUR_DEVICE_CERTIFICATE_HERE
+-----END CERTIFICATE-----
+)CERT";
+
+static const char CLIENT_KEY[] PROGMEM = R"CERT(
+-----BEGIN PRIVATE KEY-----
+PASTE_YOUR_DEVICE_PRIVATE_KEY_HERE
+-----END PRIVATE KEY-----
+)CERT";

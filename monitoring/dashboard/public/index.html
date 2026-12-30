@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZeroTrustGuard - Security & Telemetry Centre</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">ZT</div>
+    <div>
+      <h1>ZeroTrustGuard <span>grp3</span></h1>
+      <p class="sub">IoT Security & Telemetry Monitoring Centre &middot; IIB20804</p>
+    </div>
+  </div>
+  <div class="top-right">
+    <div class="clock" id="clock">--:--:--</div>
+    <div class="refresh-box">
+      <span id="statusDot" class="dot dot-wait"></span><span id="refreshStatus">Connecting...</span>
+      <button id="refreshBtn" class="btn">Refresh</button>
+      <a class="btn btn-ghost" href="http://127.0.0.1:3000" target="_blank" rel="noopener">Grafana &nearr;</a>
+    </div>
+  </div>
+</header>
+
+<div id="banner" class="banner banner-secure">Loading system state...</div>
+
+<main>
+  <section class="kpi-grid" id="kpiGrid">
+    <div class="kpi"><div class="kpi-label">Device State</div><div class="kpi-value" id="kpiState">--</div><div class="kpi-sub" id="kpiStateSub">sensor01</div></div>
+    <div class="kpi"><div class="kpi-label">Temperature (DHT11)</div><div class="kpi-value" id="kpiTemp">--</div><div class="kpi-sub">GPIO14 &middot; &deg;C</div></div>
+    <div class="kpi"><div class="kpi-label">Humidity (DHT11)</div><div class="kpi-value" id="kpiHum">--</div><div class="kpi-sub">% RH</div></div>
+    <div class="kpi"><div class="kpi-label">Distance (HC-SR04)</div><div class="kpi-value" id="kpiDist">--</div><div class="kpi-sub">cm</div></div>
+    <div class="kpi"><div class="kpi-label">IR Sensor</div><div class="kpi-value" id="kpiIr">--</div><div class="kpi-sub">GPIO4 obstacle</div></div>
+    <div class="kpi"><div class="kpi-label">Last Telemetry</div><div class="kpi-value" id="kpiAge">--</div><div class="kpi-sub" id="kpiLastTs">--</div></div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-head"><h2>Live Sensor History</h2><span class="muted" id="histInfo">last 180 samples</span></div>
+      <div class="chart-wrap"><canvas id="chartTemp"></canvas><div class="chart-label">Temperature (&deg;C)</div></div>
+      <div class="chart-wrap"><canvas id="chartHum"></canvas><div class="chart-label">Humidity (% RH)</div></div>
+      <div class="chart-wrap"><canvas id="chartDist"></canvas><div class="chart-label">Distance (cm)</div></div>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <div class="card-head"><h2>Devices / latest reading</h2></div>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>Device</th><th>Temp</th><th>Hum</th><th>Dist</th><th>IR</th><th>State</th><th>Tamper</th><th>Last seen</th><th>Creator</th></tr></thead>
+            <tbody id="deviceBody"><tr><td colspan="9" class="muted">--</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Services Status</h2><span class="muted">TCP probe 127.0.0.1</span></div>
+        <div id="servicesGrid" class="svc-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-head"><h2>Security Alerts</h2><span class="muted" id="alertInfo">last 24h</span></div>
+      <div id="alertSummary" class="chip-row"></div>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead><tr><th>Time</th><th>Rule</th><th>Severity</th><th>Source</th><th>Detail</th></tr></thead>
+          <tbody id="alertBody"><tr><td colspan="5" class="muted">No alerts</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Gateway Security Events</h2><span class="muted">Mosquitto / SSH / UFW / fail2ban &middot; last 24h</span></div>
+      <div id="eventSummary" class="chip-row"></div>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead><tr><th>Time</th><th>Type</th><th>Source</th><th>Identity</th><th>Detail</th></tr></thead>
+          <tbody id="eventBody"><tr><td colspan="5" class="muted">No events</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-head"><h2>Recent Readings (sensor01)</h2><span class="muted" id="recentInfo">--</span></div>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead><tr><th>Time</th><th>Temp</th><th>Hum</th><th>Dist</th><th>IR</th><th>State</th><th>Tamper</th><th>Seq</th></tr></thead>
+          <tbody id="recentBody"><tr><td colspan="8" class="muted">--</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card">
+        <div class="card-head"><h2>oneM2M / MySQL Resources</h2><span class="muted">mobiusdb</span></div>
+        <div id="resGrid" class="res-grid"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>oneM2M API Access Log (nginx mTLS)</h2><span class="muted">onem2m.json &middot; tail</span></div>
+        <div class="table-wrap short">
+          <table class="tbl">
+            <thead><tr><th>Time</th><th>Client CN</th><th>Origin</th><th>Method</th><th>URI</th><th>Status</th><th>RSC</th></tr></thead>
+            <tbody id="nginxBody"><tr><td colspan="7" class="muted">No log lines</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Data sources: MySQL <code>mobiusdb.v_sensor_telemetry</code> &middot; InfluxDB <code>security</code> &middot; nginx access log &middot; TCP probes</span>
+    <span id="footerErr"></span>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

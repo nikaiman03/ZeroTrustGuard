@@ -1,0 +1,2 @@
+root:x:0:0:root:/root:/bin/bash
+nikaiman:x:1000:1000:nikaiman:/home/nikaiman:/bin/bash

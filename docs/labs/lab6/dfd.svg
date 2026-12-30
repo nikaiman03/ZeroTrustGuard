@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="940" viewBox="0 0 1480 940" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrRed" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1480" height="940" fill="#ffffff"/>
+  <text x="24" y="28" font-size="17" font-weight="bold">ZeroTrustGuard (grp3) — Data Flow Diagram with Trust Boundaries (Lab 6, Part A)</text>
+
+  <!-- Trust boundaries -->
+  <rect x="20" y="50" width="290" height="360" rx="14" fill="#fff7ed" stroke="#c2410c" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="34" y="72" font-weight="bold" fill="#9a3412">TB1 — Device / physical zone (campus room)</text>
+
+  <rect x="330" y="50" width="390" height="440" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="344" y="72" font-weight="bold" fill="#1e40af">TB2 — IoT network + Gateway zone (Ubuntu VM 192.168.50.10)</text>
+
+  <rect x="740" y="50" width="390" height="440" rx="14" fill="#f0fdf4" stroke="#15803d" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="754" y="72" font-weight="bold" fill="#166534">TB3 — Server zone (Windows host 192.168.50.1)</text>
+
+  <rect x="1150" y="50" width="310" height="440" rx="14" fill="#fef2f2" stroke="#b91c1c" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="1164" y="72" font-weight="bold" fill="#991b1b">TB5 — Untrusted / attacker zone</text>
+
+  <rect x="20" y="520" width="1440" height="390" rx="14" fill="#faf5ff" stroke="#7e22ce" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="34" y="542" font-weight="bold" fill="#6b21a8">TB4 — People / Admin &amp; user zone (named accounts, offline CA, dashboard)</text>
+
+  <!-- TB1 elements -->
+  <circle cx="140" cy="190" r="56" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+  <text x="140" y="178" text-anchor="middle" font-weight="bold">1.0</text>
+  <text x="140" y="194" text-anchor="middle" font-weight="bold">ESP32</text>
+  <text x="140" y="209" text-anchor="middle">sensor01 fw</text>
+  <text x="140" y="222" text-anchor="middle" font-size="10">DHT11, HC-SR04, IR</text>
+  <text x="140" y="234" text-anchor="middle" font-size="10">tamper btn, LEDs, buzzer</text>
+
+  <!-- Data store NVS -->
+  <rect x="55" y="290" width="170" height="70" fill="#e0e7ff" stroke="#3730a3" stroke-width="2"/>
+  <line x1="55" y1="290" x2="55" y2="360" stroke="#3730a3" stroke-width="2"/>
+  <line x1="225" y1="290" x2="225" y2="360" stroke="#3730a3" stroke-width="2"/>
+  <text x="140" y="320" text-anchor="middle" font-weight="bold">D3 — ESP32 NVS</text>
+  <text x="140" y="336" text-anchor="middle" font-size="10">sensor01 cert + key (encrypted)</text>
+  <text x="140" y="350" text-anchor="middle" font-size="10">ring buffer: 200 events</text>
+
+  <line x1="140" y1="246" x2="140" y2="290" stroke="#1f2937" stroke-width="1.6" marker-end="url(#arr)" stroke-dasharray="3 3"/>
+  <text x="146" y="272" font-size="10">local storage</text>
+
+  <!-- TB2 elements -->
+  <circle cx="440" cy="180" r="62" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="440" y="164" text-anchor="middle" font-weight="bold">2.0 Mosquitto 2.1.2</text>
+  <text x="440" y="180" text-anchor="middle">mTLS 8883 (X.509)</text>
+  <text x="440" y="195" text-anchor="middle">PSK 8884</text>
+  <text x="440" y="210" text-anchor="middle">ACL per CN</text>
+  <text x="440" y="224" text-anchor="middle" font-size="10">1883 closed</text>
+
+  <circle cx="450" cy="400" r="52" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="450" y="392" text-anchor="middle" font-weight="bold">3.0 bridge.service</text>
+  <text x="450" y="407" text-anchor="middle">user: bridge</text>
+  <text x="450" y="421" text-anchor="middle" font-size="10">systemd sandbox</text>
+
+  <rect x="600" y="120" width="150" height="82" fill="#e0e7ff" stroke="#3730a3" stroke-width="2"/>
+  <line x1="600" y1="120" x2="600" y2="202" stroke="#3730a3" stroke-width="2"/>
+  <line x1="750" y1="120" x2="750" y2="202" stroke="#3730a3" stroke-width="2"/>
+  <text x="675" y="145" text-anchor="middle" font-weight="bold">D2 — Logs</text>
+  <text x="675" y="161" text-anchor="middle" font-size="10">mosquitto.log</text>
+  <text x="675" y="175" text-anchor="middle" font-size="10">journal + audit</text>
+  <text x="675" y="189" text-anchor="middle" font-size="10">retention 90d</text>
+
+  <circle cx="640" cy="400" r="50" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="640" y="392" text-anchor="middle" font-weight="bold">7.0 Gateway OS</text>
+  <text x="640" y="407" text-anchor="middle" font-size="10">sshd (key-only), ufw,</text>
+  <text x="640" y="420" text-anchor="middle" font-size="10">fail2ban, lynis</text>
+
+  <!-- TB3 elements -->
+  <circle cx="860" cy="180" r="58" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="860" y="164" text-anchor="middle" font-weight="bold">4.0 Mobius CSE</text>
+  <text x="860" y="180" text-anchor="middle">Mobius 3.0.1</text>
+  <text x="860" y="195" text-anchor="middle">AE / container / group</text>
+  <text x="860" y="210" text-anchor="middle">ACP (least privilege)</text>
+  <text x="860" y="224" text-anchor="middle" font-size="10">HTTP 7579 (firewalled)</text>
+
+  <rect x="990" y="105" width="130" height="80" fill="#e0e7ff" stroke="#3730a3" stroke-width="2"/>
+  <line x1="990" y1="105" x2="990" y2="185" stroke="#3730a3" stroke-width="2"/>
+  <line x1="1120" y1="105" x2="1120" y2="185" stroke="#3730a3" stroke-width="2"/>
+  <text x="1055" y="130" text-anchor="middle" font-weight="bold">D1 — MySQL</text>
+  <text x="1055" y="146" text-anchor="middle" font-size="10">mobiusdb</text>
+  <text x="1055" y="160" text-anchor="middle" font-size="10">ae/cnt/cin/acp/grp</text>
+  <text x="1055" y="174" text-anchor="middle" font-size="10">127.0.0.1:3306 only</text>
+
+  <rect x="990" y="290" width="130" height="80" fill="#e0e7ff" stroke="#3730a3" stroke-width="2"/>
+  <line x1="990" y1="290" x2="990" y2="370" stroke="#3730a3" stroke-width="2"/>
+  <line x1="1120" y1="290" x2="1120" y2="370" stroke="#3730a3" stroke-width="2"/>
+  <text x="1055" y="316" text-anchor="middle" font-weight="bold">D4 — Platform state</text>
+  <text x="1055" y="332" text-anchor="middle" font-size="10">conf.json + conf.seal</text>
+  <text x="1055" y="346" text-anchor="middle" font-size="10">registry / ACPs (DB)</text>
+  <text x="1055" y="360" text-anchor="middle" font-size="10">audit logs</text>
+
+  <!-- TB5 attacker -->
+  <rect x="1190" y="170" width="230" height="70" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="1305" y="196" text-anchor="middle" font-weight="bold">E4 — Attacker / rogue device</text>
+  <text x="1305" y="214" text-anchor="middle" font-size="10">spoofed origin, stolen cert, brute force,</text>
+  <text x="1305" y="228" text-anchor="middle" font-size="10">tampered config, DoS</text>
+
+  <!-- TB4 elements -->
+  <circle cx="130" cy="690" r="54" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+  <text x="130" y="680" text-anchor="middle" font-weight="bold">8.0 Offline CA</text>
+  <text x="130" y="696" text-anchor="middle" font-size="10">grp3-IoT-CA (EC P-256)</text>
+  <text x="130" y="710" text-anchor="middle" font-size="10">ca.key offline only</text>
+
+  <rect x="290" y="660" width="150" height="60" rx="6" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+  <text x="365" y="684" text-anchor="middle" font-weight="bold">E2 Platform admin</text>
+  <text x="365" y="700" text-anchor="middle" font-size="10">named user + SSH key, sudo</text>
+
+  <circle cx="600" cy="690" r="54" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+  <text x="600" y="680" text-anchor="middle" font-weight="bold">5.0 Dashboard</text>
+  <text x="600" y="696" text-anchor="middle" font-size="10">mTLS dashboard cert</text>
+  <text x="600" y="710" text-anchor="middle" font-size="10">viewer role</text>
+
+  <rect x="730" y="660" width="150" height="60" rx="6" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+  <text x="805" y="684" text-anchor="middle" font-weight="bold">E1 Operator / userApp</text>
+  <text x="805" y="700" text-anchor="middle" font-size="10">CuserApp (ACP acop 35)</text>
+
+  <rect x="950" y="660" width="150" height="60" rx="6" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+  <text x="1025" y="684" text-anchor="middle" font-weight="bold">E3 Auditor</text>
+  <text x="1025" y="700" text-anchor="middle" font-size="10">adm + systemd-journal (no sudo)</text>
+
+  <!-- Data flows -->
+  <!-- DF1 ESP32 -> broker -->
+  <path d="M196,160 L376,160" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="286" y="150" text-anchor="middle" font-size="10">DF1 MQTT/TLS 8883</text>
+  <text x="286" y="176" text-anchor="middle" font-size="10">campus/sensor01/telemetry (mTLS)</text>
+
+  <!-- DF2 broker -> ESP32 -->
+  <path d="M376,205 L200,205" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="286" y="222" text-anchor="middle" font-size="10">DF2 MQTT cmd campus/sensor01/cmd (mTLS, ACL read own)</text>
+
+  <!-- DF3 broker -> bridge -->
+  <path d="M430,241 L445,346" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="500" y="300" text-anchor="middle" font-size="10">DF3 campus/+/telemetry</text>
+  <text x="500" y="314" text-anchor="middle" font-size="10">mTLS bridge cert</text>
+
+  <!-- DF4 bridge -> mobius -->
+  <path d="M502,395 L800,200" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="660" y="320" text-anchor="middle" font-size="10">DF4 oneM2M HTTP POST /Mobius/&lt;dev&gt;/telemetry</text>
+  <text x="660" y="334" text-anchor="middle" font-size="10">TCP 7579, host-only subnet, firewall allow GW only</text>
+
+  <!-- DF5 mobius <-> mysql -->
+  <path d="M918,165 L988,150" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M988,170 L920,185" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="954" y="205" text-anchor="middle" font-size="10">DF5 MySQL 3306</text>
+  <text x="954" y="219" text-anchor="middle" font-size="10">loopback, root pw</text>
+
+  <!-- DF6 broker -> logs -->
+  <path d="M498,152 L598,150" fill="none" stroke="#1f2937" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="548" y="140" text-anchor="middle" font-size="10">DF6 log</text>
+
+  <!-- DF7 admin ssh gateway -->
+  <path d="M365,658 L620,452" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="470" y="560" text-anchor="middle" font-size="10">DF7 SSH 22 — ed25519 key only, AllowGroups sudo, fail2ban</text>
+
+  <!-- DF8 admin mobius -->
+  <path d="M438,675 L805,250" fill="none" stroke="#1f2937" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="640" y="500" text-anchor="middle" font-size="10">DF8 admin HTTP 7579 (X-M2M-Origin, retrieve/discover)</text>
+
+  <!-- DF9 dashboard -> broker -->
+  <path d="M560,646 L460,242" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="430" y="470" text-anchor="middle" font-size="10">DF9 subscribe campus/+/telemetry, secmon/#</text>
+  <text x="430" y="484" text-anchor="middle" font-size="10">mTLS dashboard cert (ACL read)</text>
+
+  <!-- DF10 operator -> dashboard -->
+  <path d="M728,690 L656,690" fill="none" stroke="#1f2937" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="692" y="682" text-anchor="middle" font-size="10">DF10</text>
+
+  <!-- DF12 CA -> device -->
+  <path d="M110,634 L135,248" fill="none" stroke="#7e22ce" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <text x="30" y="470" font-size="10" fill="#6b21a8">DF12 cert/key provisioning (out-of-band, one-time)</text>
+
+  <!-- Attack path -->
+  <path d="M1190,205 L1180,220" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrRed)"/>
+  <path d="M1190,235 C1050,390 760,420 510,250" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrRed)"/>
+  <text x="980" y="430" font-size="10" fill="#991b1b">attack path: spoof origin / stolen cert / brute force / DoS (STRIDE analysed per element)</text>
+
+  <!-- Legend -->
+  <rect x="20" y="890" width="1440" height="40" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="34" y="914" font-size="11">Legend: circle = process (STRIDE S,T,R,I,D,E) · rectangle = external entity · parallel-lined box = data store · solid arrow = data flow · dashed arrow = provisioning/attack path · dashed box = trust boundary</text>
+</svg>

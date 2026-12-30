@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lab 7 Report - grp3 - ZeroTrustGuard</title>
+<style>
+@page { size: A4 landscape; margin: 12mm; }
+body { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; color: #111; line-height: 1.35; }
+h1 { font-size: 20pt; margin: 0 0 4pt 0; color: #0b3d66; }
+h2 { font-size: 13pt; color: #0b3d66; border-bottom: 1.5px solid #0b3d66; padding-bottom: 2pt; margin-top: 16pt; }
+h3 { font-size: 11pt; color: #14507f; margin: 10pt 0 3pt 0; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt 0; }
+th, td { border: 1px solid #9aa7b4; padding: 3pt 5pt; vertical-align: top; font-size: 8.6pt; }
+th { background: #e8eef5; text-align: left; }
+code, pre { font-family: Consolas, monospace; font-size: 8.2pt; }
+pre { background: #f5f7fa; border: 1px solid #d0d7de; padding: 5pt; white-space: pre-wrap; }
+.small { font-size: 8.5pt; color: #444; }
+.pass { color: #0a6b2d; font-weight: bold; }
+.warn { color: #9a5b00; font-weight: bold; }
+img.shot { width: 100%; border: 1px solid #888; margin: 4pt 0; }
+.two { display: flex; gap: 10pt; }
+.two > div { flex: 1; }
+ul { margin: 2pt 0 6pt 16pt; }
+</style>
+</head>
+<body>
+
+<h1>Lab 7 - IoT Security Monitoring Dashboard and Incident Response</h1>
+<p><b>Course:</b> IIB20804 IoT Application Security &nbsp;|&nbsp; <b>Group 3 - ZeroTrustGuard</b><br>
+<b>Members:</b> Nik Muhammad Aiman Hakimi bin Marzuki (52215124056 - lead, PKI &amp; integration), Muhammad Danish Mikhail bin Mohamed Akmal (52215225192 - device &amp; firmware), Muhammad Haziq Afifi bin Muhamad Zahiri (52215124638 - broker &amp; network), Muhammad Hadi Hanafi bin Muhammad Hassan (52215124080 - platform &amp; monitoring)<br>
+<b>Date:</b> 16 December 2026 &nbsp;|&nbsp; <b>Testbed:</b> ZeroTrustGuard project testbed (own systems only)</p>
+
+<h2>1. Monitoring pipeline and testbed</h2>
+<table>
+<tr><th>Source</th><th>How it is collected</th><th>Event types</th></tr>
+<tr><td>Mosquitto log (gateway Ubuntu VM 192.168.50.10)</td><td><code>logshipper.py</code> tails <code>/var/log/mosquitto/mosquitto.log</code>, publishes JSON to <code>secmon/&lt;host&gt;/events</code> over MQTT/TLS 8883 (cert <code>logshipper</code>)</td><td>mqtt_tls_fail, mqtt_acl_deny, mqtt_connect</td></tr>
+<tr><td>SSH, ufw, fail2ban (gateway)</td><td><code>logshipper.py</code> follows the systemd journal and <code>/var/log/fail2ban.log</code></td><td>ssh_fail, ssh_invalid_user, ssh_login, fw_block, f2b_ban</td></tr>
+<tr><td>nginx oneM2M access log (server, Windows 192.168.50.1)</td><td>Node-RED <code>tail</code> node reads <code>C:\IoT\nginx\logs\onem2m.json</code> (JSON log from the Lab 5 mTLS proxy)</td><td>cse_denied (4103), cse_origin_mismatch (403), tls_no_client_cert (400), cse_delete, cse_acp_change</td></tr>
+<tr><td>Mobius subscriptions (server)</td><td>Node-RED HTTP endpoint <code>POST /onem2m/notify</code> (subscription <code>nu</code> = http://127.0.0.1:1880/onem2m/notify)</td><td>cse_acp_change (critical alert), new readings</td></tr>
+<tr><td>Telemetry (broker)</td><td>Node-RED subscribes to <code>campus/+/telemetry</code> with the <code>dashboard</code> certificate</td><td>Message rate per device, value plausibility</td></tr>
+</table>
+<p><b>Runtime note (adaptation):</b> the lab sheet targets Docker Engine on a server VM/laptop. The lab laptop (Windows 11 Home) has no Docker Desktop/WSL distribution, so the same component versions were deployed as <b>native Windows services</b> (InfluxDB 2.7.11, Node-RED 5.x, Grafana 11.2.0), with bind addresses restricted to <code>127.0.0.1</code>. The lab's <code>docker-compose.yml</code> is included as the portable reference deployment (<code>docker-compose.yml</code>, secrets in <code>.env</code> - never committed). Gateway components (Mosquitto, bridge.service, logshipper.service) remain on the Ubuntu VM as in Labs 3-4.</p>
+
+<h2>2. Part A - Monitoring stack deployment</h2>
+<table>
+<tr><th>Component</th><th>Version</th><th>Address</th><th>Security controls</th></tr>
+<tr><td>InfluxDB</td><td>2.7.11</td><td>127.0.0.1:8086</td><td>Org <code>grp3</code>, bucket <code>security</code> retention 30 days, admin token in <code>.env</code> (not committed), not exposed to network</td></tr>
+<tr><td>Node-RED</td><td>5.x (lab: 4.0; newer compatible)</td><td>127.0.0.1:1880</td><td><code>adminAuth</code> (bcrypt hash, user <code>secadmin</code>), <code>credentialSecret</code> set so Influx token is persisted encrypted in <code>flows_cred.json</code>, palettes <code>node-red-contrib-influxdb</code> + <code>node-red-node-tail</code></td></tr>
+<tr><td>Grafana</td><td>11.2.0</td><td>127.0.0.1:3000</td><td>Admin <code>secadmin</code>, anonymous disabled, sign-up disabled; dashboard access via Viewer role for operator/auditor</td></tr>
+<tr><td>nginx mTLS proxy (Lab 5)</td><td>1.28.1</td><td>Windows 8443</td><td>Client certificate verification (CA), CN whitelist (bridge/dashboard/admin), origin binding <code>CN -&gt; X-M2M-Origin</code>, JSON access log, CRL enabled</td></tr>
+</table>
+<ul>
+<li>Secrets are kept in <code>C:\IoT\monitoring\.env</code> with placeholders in <code>.env.example</code>; the real file is excluded from deliverables/git.</li>
+<li>Access restricted to the admin host: all three services bind to loopback; Node-RED/Mobius/nginx operate on the same Windows server host. Ports 8880/1880/3000/8086 are not reachable from the device network.</li>
+</ul>
+
+<h2>3. Part B - Gateway events (logshipper)</h2>
+<ul>
+<li>Mosquitto configuration added: <code>log_type all</code>, <code>log_timestamp_format %Y-%m-%dT%H:%M:%S</code>, <code>connection_messages true</code>; restart confirmed. With default log level, ACL denials ("Denied PUBLISH") are not emitted - <code>log_type all</code> is required (observed in Lab 3 as well).</li>
+<li><code>logshipper.py</code> and <code>logshipper.service</code> run as dedicated unprivileged system user <code>logshipper</code> (nologin), supplementary groups <code>adm systemd-journal mosquitto</code>; unit hardened with <code>NoNewPrivileges=true</code>, <code>ProtectSystem=strict</code>, <code>ProtectHome=true</code>.</li>
+<li>Fix found during deployment: <code>/var/log/mosquitto/mosquitto.log</code> was mode 600 <code>mosquitto:mosquitto</code>, so <code>tail</code> as <code>logshipper</code> failed and died (only journal events arrived). Fixed with <code>chgrp adm</code>, <code>chmod 640</code> and a logrotate postrotate hook that re-applies the ownership/mode; logshipper restarted (both <code>python3 logshipper.py</code> and <code>tail -n0 -F ...</code> running).</li>
+<li>Verified events: <code>mqtt_connect</code>, <code>mqtt_acl_deny</code>, <code>mqtt_tls_fail</code>, <code>fw_block</code>, <code>ssh_invalid_user</code>, <code>f2b_ban</code>; all reached the gateway broker topic <code>secmon/nikaiman-VMware-Virtual-Platform/events</code> and were received with <code>mosquitto_sub --cert dashboard.crt -t 'secmon/#' -v</code>.</li>
+</ul>
+
+<h2>4. Part C - Node-RED processing flows</h2>
+<table>
+<tr><th>Flow</th><th>Nodes / behaviour</th></tr>
+<tr><td>Flow 1 - gateway events</td><td><code>mqtt in</code> (gw.grp3.lab:8883, TLS, cert dashboard, topic <code>secmon/+/events</code>, datatype json) -&gt; <code>normalise-gw</code> -&gt; <code>to-influx</code> (measurement <code>secvevents</code>, fields count/detail, tags type/source/identity) + <code>rule-bruteforce</code></td></tr>
+<tr><td>Flow 2 - oneM2M access log</td><td><code>tail</code> (C:\IoT\nginx\logs\onem2m.json) -&gt; <code>classify-cse</code>: 400 &amp; no CN = tls_no_client_cert; 403 &amp; no upstream rsc = cse_origin_mismatch; rsc 4103 = cse_denied; DELETE = cse_delete; PUT /acp = cse_acp_change -&gt; to-influx + brute-force</td></tr>
+<tr><td>Flow 3 - Mobius notifications</td><td><code>http in POST /onem2m/notify</code> -&gt; <code>acp-watch</code> (answers 200 with header <code>X-M2M-RSC: 2000</code>; verification requests <code>vrq</code> answered without alert; ACP notifications raise <b>critical</b> alert <code>acp-changed</code>) -&gt; http response + alert-out</td></tr>
+<tr><td>Flow 4 - telemetry rate &amp; plausibility</td><td><code>mqtt in campus/+/telemetry</code> (cert dashboard) + <code>inject</code> tick every 60 s -&gt; <code>count</code> (3 outputs: rates, alerts, telemetry) -&gt; <code>rate-writer</code> (measurement <code>rates</code>, field rate, tag device), <code>zscore</code> (Welford, alert when |z|&gt;3 vs previous baseline of &ge;5 samples, rule <code>rate-anomaly</code>), plausibility rule <code>implausible-value</code> (temp &lt; -10 or &gt; 60) -&gt; alert-out; telemetry measurement <code>telemetry</code> (temp_c, distance_cm) feeds project panels</td></tr>
+<tr><td>Shared</td><td><code>to-influx</code>, <code>alert-out</code> (measurement <code>alerts</code>, tags severity/rule/source, field detail; plus debug), <code>rule-bruteforce</code> (5 failures from one source in 60 s -&gt; <code>auth-bruteforce</code> high)</td></tr>
+</table>
+<p><b>Checkpoint C confirmed:</b> InfluxDB contains <code>secvevents</code> from at least two layers (gateway: mqtt_* / ssh_* / fw_block / f2b_ban; oneM2M/nginx: cse_*), <code>alerts</code> rows (acp-changed, implausible-value, rate-anomaly, auth-bruteforce), <code>rates</code> and <code>telemetry</code>.</p>
+<p class="small"><b>Adaptations made and documented:</b> (1) <code>mqtt in</code> datatype must be <code>json</code>; with <code>auto</code> the payload arrives as a string and type/source/detail were undefined (only identity "none" and count stored). (2) InfluxDB v2 payload format <code>[fields, tags]</code> verified. (3) On Windows, node-red-node-tail needed polling (<code>useWatchFile:true, interval:1000</code>) because <code>fs.watch</code> missed nginx log appends; patch recorded. (4) Welford z-score computes the z value against the <i>previous</i> baseline before updating the statistics, otherwise a single outlier is masked by its own update. (5) Node-RED <code>credentialSecret</code> was added so the Influx token persists across restarts.</p>
+
+<h2>5. Part D - Grafana dashboard and RBAC</h2>
+<p>Data source: InfluxDB (<code>influx-sec</code>, Flux, URL http://127.0.0.1:8086, org <code>grp3</code>, default bucket <code>security</code>, token from <code>.env</code>). Dashboard <b>grp3 IoT Security Centre</b> (uid <code>grp3-security</code>), 9 panels:</p>
+<table>
+<tr><th>Panel</th><th>Flux source</th></tr>
+<tr><td>Authentication failures per minute, by type</td><td><code>secvevents</code> count, type =~ /fail|invalid|no_client_cert|mismatch|denied/, group by type, aggregateWindow 1m sum</td></tr>
+<tr><td>Access denials by identity (broker ACL and oneM2M 4103)</td><td><code>secvevents</code> count where type mqtt_acl_deny or cse_denied, group identity, sum (table)</td></tr>
+<tr><td>Recent alerts (last 24 h)</td><td><code>alerts</code> field detail, group, sort desc, limit 20</td></tr>
+<tr><td>Live telemetry - temperature (C)</td><td><code>telemetry</code> temp_c by device (project panel)</td></tr>
+<tr><td>Presence / distance (cm)</td><td><code>telemetry</code> distance_cm by device (project panel)</td></tr>
+<tr><td>Message rate per device</td><td><code>rates</code> field rate by device</td></tr>
+<tr><td>Device inventory (last seen per device)</td><td><code>rates</code> last() per device</td></tr>
+<tr><td>Certificate expiry &amp; inventory</td><td>Text panel built from certificate inventory (expiry 15 Dec 2027; sensor02 REVOKED, sensor02b active)</td></tr>
+<tr><td>Security event feed (ALLOW / DENY)</td><td><code>secvevents</code> detail field with tags type/identity/source (table)</td></tr>
+</table>
+<img class="shot" src="screenshots/dashboard_full.png" alt="Grafana dashboard">
+<p class="small">Dashboard screenshot (kiosk mode, last 30 min). Individual panel screenshots: <code>screenshots/panel_auth_failures.png</code>, <code>panel_access_denials.png</code>, <code>panel_recent_alerts.png</code>, <code>panel_temp.png</code>, <code>panel_distance.png</code>, <code>panel_message_rate.png</code>, <code>panel_inventory.png</code>, <code>panel_cert_expiry.png</code>, <code>panel_event_feed.png</code>. Dashboard JSON export: <code>grafana_dashboard_grp3.json</code>.</p>
+<h3>RBAC</h3>
+<table>
+<tr><th>Grafana login</th><th>Org role</th><th>Verification</th></tr>
+<tr><td>secadmin</td><td><b>Admin</b> (only admin)</td><td>can create datasource/dashboard</td></tr>
+<tr><td>operator</td><td><b>Viewer</b></td><td>can read dashboard (HTTP 200); POST dashboard -&gt; <b>403</b>; POST datasource -&gt; <b>403</b></td></tr>
+<tr><td>auditor</td><td><b>Viewer</b></td><td>read-only; cannot edit panels or data sources</td></tr>
+</table>
+<p class="small">Evidence: <code>grafana_users_roles.txt</code> (API /api/org/users) and RBAC test output in <code>lab7_setup_log</code> (operator save/datasource attempts returned 403).</p>
+
+<h2>6. Part E - Attack, detect, respond</h2>
+<table>
+<tr><th>#</th><th>Attack (own testbed only)</th><th>Expected detection</th><th>Start (UTC)</th><th>Alert/event (UTC)</th><th>TTD (s)</th><th>Result / evidence</th></tr>
+<tr><td>A1</td><td>MQTT clients without a certificate x10</td><td>auth-bruteforce (mqtt_tls_fail)</td><td>13:50:54</td><td>13:50:54.641</td><td><b>0.3</b></td><td>alert "5 failures in 60 s (mqtt_tls_fail)"</td></tr>
+<tr><td>A2</td><td>sensor01 cert publishes campus/sensor02/telemetry x5</td><td>mqtt_acl_deny panel</td><td>13:50:54</td><td>13:50:54.979</td><td><b>0.2</b></td><td>secvevent mqtt_acl_deny "Denied PUBLISH ... campus/sensor02/telemetry"</td></tr>
+<tr><td>A3</td><td>Telemetry flood ~20 msg/s for 2 min</td><td>rate anomaly (z-score)</td><td>14:17:19</td><td>14:17:22.072</td><td><b>3.0</b></td><td>alert rate-anomaly "rate=25 mean=0.36 z=39.7"</td></tr>
+<tr><td>A4</td><td>dashboard cert with X-M2M-Origin: Cbridge x5</td><td>cse_origin_mismatch + brute force</td><td>14:00:29</td><td>+0.9</td><td><b>0.9</b></td><td>secvevent cse_origin_mismatch -&gt; alert auth-bruteforce ("cse_origin_mismatch")</td></tr>
+<tr><td>A5</td><td>ACP change: superuser PUT acp-telemetry (+ admin PUT acp-temp-a5 via nginx)</td><td>critical acp-changed</td><td>13:51:56</td><td>13:51:56.133</td><td><b>0.1</b></td><td>alert acp-changed critical net=1</td></tr>
+<tr><td>A6</td><td>Implausible value temp_c=99.9 as sensor01</td><td>implausible-value</td><td>13:51:57</td><td>13:51:57.257</td><td><b>0.1</b></td><td>alert implausible-value "temp=99.9"</td></tr>
+<tr><td>A7</td><td>SSH password guessing x6</td><td>ssh events, fail2ban, auth-bruteforce</td><td>13:51:59</td><td>13:52:00.037</td><td><b>0.8</b></td><td>alert auth-bruteforce "ssh_invalid_user"; fail2ban banned 192.168.50.1 (Total banned 1)</td></tr>
+</table>
+<p><b>Result: 7/7 attacks detected, TTD 0.1-3.0 s (all &lt; 60 s, SR-05).</b> Note: A7 caused fail2ban to ban the administrator IP 192.168.50.1 (control works; unbanned via <code>fail2ban-client set sshd unbanip 192.168.50.1</code>). A4 initially missed measurement because the same source IP had just triggered auth-bruteforce via A7 inside the 60 s rule window; re-run after a quiet window measured 0.9 s (improvement noted: alert once per burst with an alerted flag).</p>
+<h3>Response drill - sensor02 compromised (transport revocation, service, network, verify, recover)</h3>
+<p>1) <b>Transport:</b> <code>openssl ca -config ca.cnf -revoke sensor02.crt</code> + <code>-gencrl -out crl.pem</code>; CRL installed on Mosquitto (<code>crlfile /etc/mosquitto/certs/crl.pem</code> under listener 8883) and nginx (<code>ssl_crl</code>). 2) <b>Service:</b> DELETE <code>/Mobius/sensor02</code> and <code>/Mobius/acp-sensor02</code> -&gt; HTTP 200 / RSC 2002. 3) <b>Network:</b> <code>ufw insert 1 deny from 192.168.50.50</code> (placeholder IP for real device). 4) <b>Verify:</b> sensor02 MQTT publish -&gt; rc 7 "The connection was lost" (TLS rejected, revoked); sensor02 nginx -&gt; HTTP 400; sensor01 -&gt; rc 0 and Mobius latest HTTP 200 / RSC 2000. 5) <b>Recover:</b> replacement certificate sensor02b (CN=sensor02b, serial ...ED5DA5, CRL check OK), AE sensor02b + telemetry/config containers + acp-telemetry attached; sensor02b telemetry reaches Mobius latest 200 / RSC 2000. Full task table and timeline are in <code>revocation_timeline.md</code>.</p>
+
+<h2>7. Part F - Incident response playbook (summary)</h2>
+<table>
+<tr><th>Phase</th><th>Trigger / actions</th><th>Who</th><th>Tools &amp; commands</th><th>Done when</th></tr>
+<tr><td>Detect</td><td>Dashboard alert (rate-anomaly, auth-bruteforce, implausible-value, cse_origin_mismatch, acp-changed) or missing telemetry; open incident log</td><td>Defender on-call (Haziq/Hadi), Nik cross-check</td><td>Grafana <code>grp3 IoT Security Centre</code>, Influx queries, Node-RED debug, <code>mosquitto_sub ... -t 'secmon/#'</code>, journalctl</td><td>Identity, source IP, alert evidence and start time recorded</td></tr>
+<tr><td>Analyse</td><td>Identify certificate/CN and origin, review nginx onem2m.json, MQTT ACL denials, SSH/fail2ban; check actuator impact and data exposure; classify severity</td><td>Nik + group</td><td>grep <code>onem2m.json</code>, Flux on <code>secvevents</code>/<code>alerts</code>, MySQL <code>cin</code>, certificate inventory, <code>fail2ban-client status sshd</code></td><td>Vector and blast radius documented; severity agreed</td></tr>
+<tr><td>Contain</td><td>Safety first (actuator safe state); revoke cert + distribute CRL; remove rights/delete AE; block IP at gateway; rotate leaked secrets</td><td>Nik (CA/CRL), Haziq (broker/ufw), Hadi (Mobius/ACP)</td><td><code>openssl ca -revoke/-gencrl</code>; install CRL; Mosquitto <code>crlfile</code>; nginx <code>ssl_crl</code>; DELETE AE/ACP; <code>ufw insert 1 deny</code></td><td>Revoked device rejected at both entry points, AE removed, IP blocked, other devices healthy</td></tr>
+<tr><td>Eradicate</td><td>Wipe/replace device, remove stolen keys, patch weakness, verify no persistence</td><td>Danish (device), Nik (PKI)</td><td>NVS wipe, re-provision from CA, config review, nmap</td><td>Old identity dead everywhere; root cause fixed</td></tr>
+<tr><td>Recover</td><td>Issue sensor02b certificate, create AE/container, restore ACP rights, connect device, monitor</td><td>Danish + Hadi</td><td>openssl req/x509, Mobius register/attach, verify <code>GET /sensor02b/telemetry/la</code></td><td>Replacement data flows end-to-end; alerts clear</td></tr>
+<tr><td>Lessons learned</td><td>Review TTD vs SR-05, update RTM/threat register, tune rules, rotate credentials, review notification duties (PDPA/NACSA)</td><td>Whole group</td><td>Attack table, dashboard export, RTM, certificate inventory</td><td>Updated RTM, inventory and playbook filed</td></tr>
+</table>
+<p class="small">Full one-page playbook: <code>incident_playbook.md</code>. Safety: if the device controls an actuator, containment must leave the process in a safe state. Notification duties: PDPA 2010 (amendment 2024) breach notification if personal data is exposed; NACSA reporting if the system is NCII.</p>
+
+<h2>8. RTM update</h2>
+<table>
+<tr><th>Requirement</th><th>Status</th><th>Evidence</th></tr>
+<tr><td>SR-05 alert within 60 s</td><td class="pass">Verified</td><td>A1-A7 TTD 0.1-3.0 s; Grafana alerts; InfluxDB <code>alerts</code></td></tr>
+<tr><td>SSP control 2 (revocable identities)</td><td class="pass">Verified</td><td>CRL at Mosquitto + nginx, ACP/AE removal, ufw deny; sensor02 rejected, sensor01 unaffected; sensor02b recovered</td></tr>
+<tr><td>SSP control 15 (audit)</td><td class="pass">Verified</td><td>secvevents from gateway + nginx oneM2M; auditor read-only; retention 30 d</td></tr>
+<tr><td>SSP control 17 (logging and monitoring)</td><td class="pass">Verified</td><td>InfluxDB bucket security, Node-RED 4 flows, Grafana 9-panel dashboard + RBAC</td></tr>
+<tr><td>SSP control 20 (incident response)</td><td class="pass">Verified</td><td>Playbook + response drill timeline + timings</td></tr>
+<tr><td>Lab 6 TH-14 DoS</td><td class="warn">Partially verified / retained</td><td>Rate anomaly detection added (A3, 3.0 s); no rate limiting/HA yet</td></tr>
+</table>
+<p class="small">Full table in <code>RTM_update.md</code>.</p>
+
+<h2>9. Reflection questions</h2>
+<ol>
+<li><b>Which attack was hardest to detect, and what additional telemetry would help?</b><br>
+A4 (spoofed oneM2M origin) was the hardest: the request carries a valid client certificate, and <code>X-M2M-Origin</code> is a self-asserted header. Without the nginx origin binding and the JSON access log -&gt; Node-RED classification it would look identical to a legitimate dashboard request. A2 (ACL denial) is also invisible unless Mosquitto logs at <code>log_type all</code>. Additional telemetry that would help: per-origin request-rate metrics, explicit CN-vs-origin mismatch counters, TLS client-cert serial/fingerprint in every request log, upstream latency and HTTP status distribution, Mobius audit log export (who changed what), and device-side attestation (secure boot measurement / firmware hash) so identity is bound to hardware.</li>
+<li><b>How would you reduce false positives from the z-score detector in a deployment with 300 devices?</b><br>
+Build per-device (or per-device-class) baselines instead of a single detector; require a longer warm-up (n &ge; 30 windows) and use robust statistics (median/MAD or EWMA) rather than mean/standard deviation; add hysteresis (only alert after 2 consecutive anomalous windows, and auto-clear after normal windows); account for time-of-day seasonality and known maintenance/firmware-update windows; normalise by expected device rate; raise the threshold (|z| &gt; 3.5-4) and require a minimum absolute change; and correlate with other signals (plausibility, ACL denials) before raising severity. Store per-device baselines in InfluxDB/Flux so detectors can be grouped by device class.</li>
+<li><b>How do you protect the monitoring system itself, given that an attacker would want to disable it first?</b><br>
+Keep the stack off the device network: bind InfluxDB/Node-RED/Grafana to loopback or an admin VLAN, restrict ports with host firewall; strong unique admin credentials + adminAuth + least-privilege RBAC (operator/auditor Viewer, single Admin); secrets only in <code>.env</code> (git-ignored) and encrypted Node-RED credentials; TLS/mTLS for every log/telemetry input; unprivileged service users and systemd sandboxing for log shipper; read-only access to log files; keep an independent copy of gateway logs (logshipper forwards events off-host and stores in a 30-day bucket); enable audit/logging of admin actions; health monitoring and watchdog for each service; time synchronisation (NTP); backups of Grafana dashboard/Influx data; and alerting that survives the dashboard (e.g. alert-out to Telegram/email). If the platform is compromised, the gateway logshipper still publishes to the broker, so the security events are not solely dependent on the Windows host.</li>
+<li><b>Recommend severity levels and notification routes for your own alert rules.</b><br>
+<b>Critical</b> (acp-changed by unexpected origin, auth-bruteforce/credential reuse, revoked-certificate reuse): real-time push (Telegram/SMS/phone) to on-call and team channel + dashboard red banner, response &lt; 15 min. <b>High</b> (rate-anomaly, implausible-value, repeated ACL deny, origin mismatch): push/email to on-call and team channel, triage &lt; 1 h. <b>Medium</b> (single TLS failure, certificate expiring &lt; 14 days, new device/identity, service restart): email/daily digest, review within 24 h. <b>Low/Info</b> (mqtt_connect, normal admin login, brief telemetry gap): dashboard/log only, weekly review. Routes: Grafana alerting contact points (email + webhook/Telegram) fed from InfluxDB; Node-RED <code>alert-out</code> can also send Telegram/email; escalation path on-call -&gt; incident lead (Nik) -&gt; lecturer/authorities (PDPA/NACSA) as applicable. Never include secrets in notification payloads.</li>
+</ol>
+
+<h2>10. Evidence checklist (lab section 9)</h2>
+<table>
+<tr><th>Required evidence</th><th>File in C:\Users\nikni\lab7</th></tr>
+<tr><td>docker-compose.yml (without .env), Node-RED flows export (credentials removed)</td><td><code>docker-compose.yml</code>, <code>.env.example</code>, <code>flows.json</code></td></tr>
+<tr><td>logshipper.py and its systemd unit</td><td><code>logshipper.py</code>, <code>logshipper.service</code></td></tr>
+<tr><td>Grafana dashboard JSON export and screenshots (full dashboard and each alert)</td><td><code>grafana_dashboard_grp3.json</code>, <code>screenshots/dashboard_full.png</code>, <code>screenshots/panel_*.png</code></td></tr>
+<tr><td>Grafana users and roles screenshot</td><td><code>grafana_users_roles.txt</code> (API listing; dashboard UI can be screenshotted after login as secadmin)</td></tr>
+<tr><td>Attack table A1-A7 with times to detect</td><td><code>attack_table.md</code>, <code>attack_results_fast.json</code>, <code>attack_results_a3.json</code>, <code>attack_result_a4.json</code></td></tr>
+<tr><td>Revocation drill commands, outputs and incident timeline</td><td><code>revocation_timeline.md</code>, <code>drill_verify_results.json</code>, <code>drill_verify.py</code>, <code>drill_service.py</code>, <code>drill_recover.py</code></td></tr>
+<tr><td>Incident response playbook</td><td><code>incident_playbook.md</code></td></tr>
+<tr><td>Updated RTM: SR-05 and monitoring requirements verified</td><td><code>RTM_update.md</code></td></tr>
+</table>
+
+<h2>11. Limitations / future work</h2>
+<ul>
+<li>Grafana/Node-RED/InfluxDB run natively on Windows because Docker Desktop/WSL was unavailable; the reference compose file is kept. On a Linux server the compose deployment is the recommended path.</li>
+<li>Only oneM2M HTTP port 7579 remains on 127.0.0.1 (patched Mobius app.js listen host) - server endpoint exposed only via nginx 8443 mTLS.</li>
+<li>Windows Defender Firewall cannot filter VMware VMnet guest-to-host traffic (delivered as loopback); rules still protect against real external devices. Lab 4 noted.</li>
+<li>CRL validity 30 days (renewal task); fail2ban should whitelist the admin IP; rate-anomaly rule should alert once per burst; Windows native components start manually (demo startup script to be created); ESP32 physical node TLS integration remains (project task G1).</li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+root:x:0:0:root:/root:/bin/bash
+nikaiman:x:1000:1000:nikaiman:/home/nikaiman:/bin/bash
+danish:x:1001:1001::/home/danish:/bin/bash
+haziq:x:1002:1002::/home/haziq:/bin/bash
+hadi:x:1003:1003::/home/hadi:/bin/bash
+auditor:x:1004:1004:,,,:/home/auditor:/bin/bash

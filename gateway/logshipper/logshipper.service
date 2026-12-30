@@ -1,0 +1,15 @@
+[Unit]
+Description=Gateway security event log shipper
+After=network-online.target mosquitto.service
+[Service]
+User=logshipper
+Group=logshipper
+SupplementaryGroups=adm systemd-journal mosquitto
+WorkingDirectory=/opt/logshipper
+ExecStart=/usr/bin/python3 /opt/logshipper/logshipper.py
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+[Install]
+WantedBy=multi-user.target

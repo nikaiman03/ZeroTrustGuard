@@ -1,0 +1,62 @@
+[
+  {
+    "id": "A1",
+    "attack": "MQTT clients without a certificate (x10)",
+    "expected": "auth-bruteforce (mqtt_tls_fail)",
+    "start": "2026-12-16T13:50:54Z",
+    "alert": "2026-12-16T13:50:54.641Z",
+    "ttd_s": 0.3,
+    "detail": "5 failures in 60 s (mqtt_tls_fail)",
+    "rule": "auth-bruteforce"
+  },
+  {
+    "id": "A2",
+    "attack": "sensor01 publishes to campus/sensor02/telemetry (x5)",
+    "expected": "mqtt_acl_deny panel",
+    "start": "2026-12-16T13:50:54Z",
+    "alert": "2026-12-16T13:50:54.979Z",
+    "ttd_s": 0.2,
+    "detail": "2026-12-16T21:50:57: Denied PUBLISH from auto-22D44F60-1F9C-9344-3872-33674ED85019 (d0, q0, r0, m0, 'campus/sensor02/telemetry', ... (53 bytes))",
+    "rule": "mqtt_acl_deny"
+  },
+  {
+    "id": "A4",
+    "attack": "dashboard cert with X-M2M-Origin Cbridge (x5, HTTP [403, 403, 403, 403, 403])",
+    "expected": "cse_origin_mismatch + auth-bruteforce",
+    "start": "2026-12-16T13:50:55Z",
+    "alert": null,
+    "ttd_s": null,
+    "detail": null,
+    "rule": null
+  },
+  {
+    "id": "A5",
+    "attack": "ACP change (superuser PUT acp-telemetry; plus admin PUT acp-temp-a5 via nginx)",
+    "expected": "critical acp-changed (+ cse_acp_change)",
+    "start": "2026-12-16T13:51:56Z",
+    "alert": "2026-12-16T13:51:56.133Z",
+    "ttd_s": 0.1,
+    "detail": "net=1",
+    "rule": "acp-changed"
+  },
+  {
+    "id": "A6",
+    "attack": "Implausible sensor value temp=99.9 as sensor01",
+    "expected": "implausible-value",
+    "start": "2026-12-16T13:51:57Z",
+    "alert": "2026-12-16T13:51:57.257Z",
+    "ttd_s": 0.1,
+    "detail": "temp=99.9",
+    "rule": "implausible-value"
+  },
+  {
+    "id": "A7",
+    "attack": "SSH password guessing wronguser x6",
+    "expected": "ssh events + fail2ban + auth-bruteforce",
+    "start": "2026-12-16T13:51:59Z",
+    "alert": "2026-12-16T13:52:00.037Z",
+    "ttd_s": 0.8,
+    "detail": "5 failures in 60 s (ssh_invalid_user)",
+    "rule": "auth-bruteforce"
+  }
+]

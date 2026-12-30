@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="920" viewBox="0 0 1600 920" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+  <rect x="0" y="0" width="1600" height="920" fill="#ffffff"/>
+  <text x="24" y="28" font-size="17" font-weight="bold">ZeroTrustGuard (grp3) — Attack Tree for highest risk TH-04 (Lab 6, Part D)</text>
+  <text x="24" y="48" font-size="11" fill="#475569">Goal: operate an actuator without authorisation (inject a command into a control container / Mobius CSE). OR branches; red = cheapest attacker path; green = implemented mitigation at leaf.</text>
+
+  <!-- Root -->
+  <rect x="20" y="400" width="220" height="90" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2.5"/>
+  <text x="130" y="432" text-anchor="middle" font-weight="bold">GOAL: Unauthorised</text>
+  <text x="130" y="448" text-anchor="middle" font-weight="bold">actuator command</text>
+  <text x="130" y="464" text-anchor="middle" font-size="10">(TH-04, risk 16 High)</text>
+  <text x="130" y="478" text-anchor="middle" font-size="10">web of trust: CSE 7579</text>
+
+  <!-- OR symbol -->
+  <circle cx="270" cy="445" r="14" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
+  <text x="270" y="450" text-anchor="middle" font-weight="bold" fill="#b91c1c">OR</text>
+  <line x1="240" y1="445" x2="256" y2="445" stroke="#1f2937" stroke-width="2"/>
+  <line x1="284" y1="445" x2="330" y2="445" stroke="#1f2937" stroke-width="2"/>
+
+  <!-- Branches vertical distribution -->
+  <line x1="330" y1="445" x2="330" y2="125" stroke="#1f2937" stroke-width="2"/>
+  <line x1="330" y1="445" x2="330" y2="445" stroke="#1f2937" stroke-width="2"/>
+  <line x1="330" y1="445" x2="330" y2="765" stroke="#1f2937" stroke-width="2"/>
+  <line x1="330" y1="125" x2="360" y2="125" stroke="#1f2937" stroke-width="2"/>
+  <line x1="330" y1="445" x2="360" y2="445" stroke="#1f2937" stroke-width="2"/>
+  <line x1="330" y1="765" x2="360" y2="765" stroke="#1f2937" stroke-width="2"/>
+
+  <!-- Branch 1 -->
+  <rect x="360" y="85" width="260" height="80" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+  <text x="490" y="110" text-anchor="middle" font-weight="bold">B1 — Direct attack on CSE</text>
+  <text x="490" y="126" text-anchor="middle" font-size="10">attacker can reach HTTP 7579</text>
+  <text x="490" y="140" text-anchor="middle" font-size="10">cost: LOW (network + curl)</text>
+  <text x="490" y="154" text-anchor="middle" font-size="10">likelihood: HIGH</text>
+
+  <line x1="490" y1="165" x2="490" y2="205" stroke="#1f2937" stroke-width="2"/>
+  <line x1="490" y1="205" x2="620" y2="205" stroke="#1f2937" stroke-width="2"/>
+  <line x1="620" y1="95" x2="620" y2="315" stroke="#1f2937" stroke-width="2"/>
+  <line x1="620" y1="95" x2="650" y2="95" stroke="#1f2937" stroke-width="2"/>
+  <line x1="620" y1="205" x2="650" y2="205" stroke="#b91c1c" stroke-width="2.5"/>
+  <line x1="620" y1="315" x2="650" y2="315" stroke="#1f2937" stroke-width="2"/>
+
+  <rect x="650" y="60" width="900" height="70" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.5"/>
+  <text x="664" y="82" font-weight="bold" fill="#991b1b">1.3 Guess/reuse superuser origin Sgrp3admin (master key bypasses all ACP checks)</text>
+  <text x="664" y="98" font-size="10" fill="#166534">Mitigation: strong random superuser origin, stored only in conf.json (seal), never in source/logs; admin origin used only for admin ops.</text>
+  <text x="664" y="112" font-size="10" fill="#475569">Cost: low if default/known · Impact: actuator + all resources</text>
+
+  <rect x="650" y="170" width="900" height="70" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="664" y="192" font-weight="bold" fill="#991b1b">1.1 Control container has no ACP → Cintruder POST accepted (201 / RSC 2001)  ◄ CHEAPEST PATH</text>
+  <text x="664" y="208" font-size="10" fill="#166534">Mitigation: ACP attached by the device AE (pv: Cbulb2 acop 63, CuserApp acop 35) → verified Lab 5A: 403 / RSC 4103 ACCESS DENIED; discovery hides bulb2.</text>
+  <text x="664" y="222" font-size="10" fill="#475569">Cost: trivial (curl) · Impact: actuator control</text>
+
+  <rect x="650" y="280" width="900" height="70" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.5"/>
+  <text x="664" y="302" font-weight="bold" fill="#991b1b">1.2 Spoof X-M2M-Origin: CuserApp header from an unauthenticated client</text>
+  <text x="664" y="318" font-size="10" fill="#166534">Mitigation: bind originator to TLS client certificate identity (mTLS + originator mapping, Lab 5 hardening) — residual until Lab 5 configured; ACP 35 limits scope to CREATE/RETRIEVE/DISCOVER.</text>
+  <text x="664" y="332" font-size="10" fill="#475569">Cost: low (header edit) · Residual risk: Medium (origin header is self-asserted without TLS binding)</text>
+
+  <!-- Branch 2 -->
+  <rect x="360" y="405" width="260" height="80" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+  <text x="490" y="430" text-anchor="middle" font-weight="bold">B2 — Compromise a device identity</text>
+  <text x="490" y="446" text-anchor="middle" font-size="10">rogue / stolen ESP32 sensor01</text>
+  <text x="490" y="460" text-anchor="middle" font-size="10">cost: MEDIUM (physical access)</text>
+  <text x="490" y="474" text-anchor="middle" font-size="10">likelihood: MEDIUM</text>
+
+  <line x1="490" y1="485" x2="490" y2="525" stroke="#1f2937" stroke-width="2"/>
+  <line x1="490" y1="525" x2="620" y2="525" stroke="#1f2937" stroke-width="2"/>
+  <line x1="620" y1="415" x2="620" y2="635" stroke="#1f2937" stroke-width="2"/>
+  <line x1="620" y1="415" x2="650" y2="415" stroke="#1f2937" stroke-width="2"/>
+  <line x1="620" y1="525" x2="650" y2="525" stroke="#1f2937" stroke-width="2"/>
+  <line x1="620" y1="635" x2="650" y2="635" stroke="#1f2937" stroke-width="2"/>
+
+  <rect x="650" y="380" width="900" height="70" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.5"/>
+  <text x="664" y="402" font-weight="bold" fill="#991b1b">2.3 Replay a captured MQTT publish as another device</text>
+  <text x="664" y="418" font-size="10" fill="#166534">Mitigation: TLS 1.3 on 8883 hides payload (lab3_tls.pcapng: 0 MQTT frames); session keys prevent replay; use_identity_as_username + ACL scopes publish to own topic.</text>
+  <text x="664" y="432" font-size="10" fill="#475569">Cost: high (needs session keys) · residual Low</text>
+
+  <rect x="650" y="490" width="900" height="70" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.5"/>
+  <text x="664" y="512" font-weight="bold" fill="#991b1b">2.1 Use own valid cert but publish to another device's topic (spoof sensor02)</text>
+  <text x="664" y="528" font-size="10" fill="#166534">Mitigation: Mosquitto ACL pattern write campus/%u/telemetry + use_identity_as_username true → Lab 3 T4: broker log "Denied PUBLISH ... campus/sensor02/telemetry", subscriber empty.</text>
+  <text x="664" y="542" font-size="10" fill="#475569">Cost: low · Impact: false telemetry only; cannot impersonate</text>
+
+  <rect x="650" y="600" width="900" height="70" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.5"/>
+  <text x="664" y="622" font-weight="bold" fill="#991b1b">2.2 Extract sensor01 cert/key from stolen ESP32 flash (NVS)</text>
+  <text x="664" y="638" font-size="10" fill="#166534">Mitigation: flash encryption + secure boot on ESP32; per-device cert with 365-day expiry; certificate inventory enables CRL revocation (Lab 3 Part A / Lab 7).</text>
+  <text x="664" y="652" font-size="10" fill="#475569">Cost: medium (needs physical device + flash read) · residual Medium (device theft retained)</text>
+
+  <!-- Branch 3 -->
+  <rect x="360" y="725" width="260" height="80" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+  <text x="490" y="750" text-anchor="middle" font-weight="bold">B3 — Compromise the gateway host</text>
+  <text x="490" y="766" text-anchor="middle" font-size="10">Ubuntu VM 192.168.50.10</text>
+  <text x="490" y="780" text-anchor="middle" font-size="10">cost: MEDIUM-HIGH</text>
+  <text x="490" y="794" text-anchor="middle" font-size="10">likelihood: MEDIUM</text>
+
+  <line x1="490" y1="805" x2="490" y2="840" stroke="#1f2937" stroke-width="2"/>
+  <line x1="490" y1="840" x2="620" y2="840" stroke="#1f2937" stroke-width="2"/>
+  <line x1="620" y1="720" x2="620" y2="870" stroke="#1f2937" stroke-width="2"/>
+  <line x1="620" y1="720" x2="650" y2="720" stroke="#1f2937" stroke-width="2"/>
+  <line x1="620" y1="795" x2="650" y2="795" stroke="#1f2937" stroke-width="2"/>
+
+  <rect x="650" y="690" width="900" height="60" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.5"/>
+  <text x="664" y="710" font-weight="bold" fill="#991b1b">3.3 Abuse bridge process (root → full gateway)</text>
+  <text x="664" y="726" font-size="10" fill="#166534">Mitigation: systemd user bridge (nologin), NoNewPrivileges=true, ProtectSystem=strict, ProtectHome=true; /opt/bridge key 600; Lab 4 Part F.</text>
+  <text x="664" y="740" font-size="10" fill="#475569">Cost: high · residual Low</text>
+
+  <rect x="650" y="765" width="900" height="60" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.5"/>
+  <text x="664" y="785" font-weight="bold" fill="#991b1b">3.1 SSH password brute force / stolen password</text>
+  <text x="664" y="801" font-size="10" fill="#166534">Mitigation: PasswordAuthentication no, PermitRootLogin no, MaxAuthTries 3, AllowGroups sudo, ed25519 keys, fail2ban 5 retries/10m → 30m ban; test: Permission denied (publickey).</text>
+  <text x="664" y="815" font-size="10" fill="#475569">Cost: medium · residual Low</text>
+
+  <rect x="650" y="840" width="900" height="60" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.5"/>
+  <text x="664" y="860" font-weight="bold" fill="#991b1b">3.2 Exploit unused network services (avahi, cups, ModemManager)</text>
+  <text x="664" y="876" font-size="10" fill="#166534">Mitigation: disabled (avahi/socket, cups/cups-browsed, bluetooth, ModemManager), ufw default deny (nmap: 65532 filtered), Lynis index 58 → 69 (Lab 4).</text>
+  <text x="664" y="890" font-size="10" fill="#475569">Cost: medium · residual Low</text>
+</svg>

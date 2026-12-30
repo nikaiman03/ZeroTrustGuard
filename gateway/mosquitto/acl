@@ -1,0 +1,13 @@
+# Devices: %u is the username = certificate CN
+pattern write campus/%u/telemetry
+pattern read campus/%u/cmd
+
+user bridge
+topic read campus/+/telemetry
+
+user dashboard
+topic read campus/+/telemetry
+topic read secmon/#
+
+user logshipper
+topic write secmon/#

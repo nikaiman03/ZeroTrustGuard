@@ -1,0 +1,55 @@
+Ok.
+
+Ok.
+
+Ok.
+
+
+Rule Name:                            Mobius-from-GW
+----------------------------------------------------------------------
+Enabled:                              Yes
+Direction:                            In
+Profiles:                             Domain,Private,Public
+Grouping:                             
+LocalIP:                              Any
+RemoteIP:                             192.168.50.10/32
+Protocol:                             TCP
+LocalPort:                            7579
+RemotePort:                           Any
+Edge traversal:                       No
+Action:                               Allow
+Ok.
+
+
+Rule Name:                            Mobius-block-others
+----------------------------------------------------------------------
+Enabled:                              Yes
+Direction:                            In
+Profiles:                             Domain,Private,Public
+Grouping:                             
+LocalIP:                              Any
+RemoteIP:                             192.168.0.0/24,192.168.24.0/24
+Protocol:                             TCP
+LocalPort:                            7579
+RemotePort:                           Any
+Edge traversal:                       No
+Action:                               Block
+Ok.
+
+
+Rule Name:                            Grafana-admin-subnet
+----------------------------------------------------------------------
+Enabled:                              Yes
+Direction:                            In
+Profiles:                             Domain,Private,Public
+Grouping:                             
+LocalIP:                              Any
+RemoteIP:                             192.168.50.0/24
+Protocol:                             TCP
+LocalPort:                            3000
+RemotePort:                           Any
+Edge traversal:                       No
+Action:                               Allow
+Ok.
+
+DONE 

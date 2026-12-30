@@ -1,0 +1,22 @@
+# Nmap 7.80 scan initiated Wed Dec 16 12:52:53 2026 as: "C:\\Program Files (x86)\\Nmap\\nmap.exe" -sV -p- -oN C:\\Users\\nikni\\lab4\\gw_after.txt 192.168.50.10
+NSE: Script Engine Scan Aborted.
+An error was thrown by the engine: C:\Program Files (x86)\Nmap/nse_main.lua:365: '__tostring' must return a string
+stack traceback:
+	[C]: in function 'tostring'
+	C:\Program Files (x86)\Nmap/nse_main.lua:365: in method 'set_output'
+	C:\Program Files (x86)\Nmap/nse_main.lua:539: in method 'resume'
+	C:\Program Files (x86)\Nmap/nse_main.lua:1054: in upvalue 'run'
+	C:\Program Files (x86)\Nmap/nse_main.lua:1427: in function <C:\Program Files (x86)\Nmap/nse_main.lua:1332>
+	[C]: in ?
+Nmap scan report for gw.grp3.lab (192.168.50.10)
+Host is up (0.00028s latency).
+Not shown: 65532 filtered ports
+PORT     STATE SERVICE          VERSION
+22/tcp   open  ssh              OpenSSH 10.2p1 Ubuntu 2ubuntu3.8 (Ubuntu Linux; protocol 2.0)
+8883/tcp open  ssl/secure-mqtt?
+8884/tcp open  ssl/unknown
+MAC Address: 00:0C:29:3C:8B:FD (VMware)
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Wed Dec 16 12:54:58 2026 -- 1 IP address (1 host up) scanned in 125.36 seconds

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1760" viewBox="0 0 2400 1760">
+<defs><marker id="arr-0F766E" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#0F766E"/></marker>
+<marker id="arr-1D4ED8" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#1D4ED8"/></marker>
+<marker id="arr-15803D" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+<marker id="arr-6D28D9" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#6D28D9"/></marker>
+<marker id="arr-B45309" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker>
+<marker id="arr-B91C1C" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<marker id="arr-334155" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<rect width="2400" height="1760" fill="#FFFFFF"/>
+<text x="44" y="58.0" font-family="Segoe UI, Arial, sans-serif" font-size="34" fill="#0F172A" font-weight="bold" text-anchor="start">Diagram 7 - TLS / mTLS handshake sequence (ESP32 &lt;-&gt; Mosquitto) and failure consequences</text>
+<text x="44" y="92.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#475569" font-weight="normal" text-anchor="start">Read top to bottom along the two lifelines: what is sent, what is checked, and why it matters.</text>
+<rect x="380" y="130" width="420" height="100" rx="14" fill="#F0FDF4" stroke="#15803D" stroke-width="2.5"/>
+<text x="590" y="178.0" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#15803D" font-weight="bold" text-anchor="middle">ESP32 (client)</text>
+<text x="590" y="208.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#475569" font-weight="" text-anchor="middle">MQTT_HOST:8883 · certs.h</text>
+<rect x="1590" y="130" width="420" height="100" rx="14" fill="#EFF6FF" stroke="#0F766E" stroke-width="2.5"/>
+<text x="1800" y="178.0" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#0F766E" font-weight="bold" text-anchor="middle">Mosquitto broker (server)</text>
+<text x="1800" y="208.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#475569" font-weight="" text-anchor="middle">VM 192.168.50.10:8883</text>
+<line x1="590" y1="240" x2="590" y2="1540" stroke="#15803D" stroke-width="3" stroke-dasharray="10,8"/>
+<line x1="1800" y1="240" x2="1800" y2="1540" stroke="#0F766E" stroke-width="3" stroke-dasharray="10,8"/>
+<polyline points="600,300 1790,300" fill="none" stroke="#1D4ED8" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#arr-1D4ED8)"/>
+<circle cx="640" cy="274" r="19" fill="#1D4ED8"/><text x="640" y="280.1" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#FFFFFF" font-weight="bold" text-anchor="middle">1</text>
+<text x="680" y="264.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="bold" text-anchor="start">TCP connect to MQTT_HOST:8883</text>
+<text x="680" y="326.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#475569" font-weight="normal" text-anchor="start">through laptop:8883 -&gt; VMware NAT -&gt; VM Mosquitto (port forward)</text>
+<polyline points="600,400 1790,400" fill="none" stroke="#1D4ED8" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#arr-1D4ED8)"/>
+<circle cx="640" cy="374" r="19" fill="#1D4ED8"/><text x="640" y="380.1" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#FFFFFF" font-weight="bold" text-anchor="middle">2</text>
+<text x="680" y="364.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="bold" text-anchor="start">ClientHello</text>
+<text x="680" y="426.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#475569" font-weight="normal" text-anchor="start">TLS version, cipher suites, random number</text>
+<polyline points="1790,500 600,500" fill="none" stroke="#0F766E" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#arr-0F766E)"/>
+<circle cx="1760" cy="474" r="19" fill="#0F766E"/><text x="1760" y="480.1" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#FFFFFF" font-weight="bold" text-anchor="middle">3</text>
+<text x="680" y="464.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="bold" text-anchor="start">ServerHello + Certificate (server.crt = gw.grp3.lab)</text>
+<text x="680" y="526.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#475569" font-weight="normal" text-anchor="start">server sends its certificate chain (public key, SAN IP list, signature of CA)</text>
+<rect x="640" y="550" width="1100" height="92" rx="12" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
+<text x="660" y="584.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#15803D" font-weight="bold" text-anchor="start">ESP32 verifies server.crt using CA_CERT from certs.h:</text>
+<text x="660" y="612.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">CA signature OK?   validity dates vs NTP time OK?   SAN contains the IP it connected to?   -&gt; yes: continue; no: TLS abort</text>
+<polyline points="1790,690 600,690" fill="none" stroke="#0F766E" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#arr-0F766E)"/>
+<circle cx="1760" cy="664" r="19" fill="#0F766E"/><text x="1760" y="670.1" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#FFFFFF" font-weight="bold" text-anchor="middle">4</text>
+<text x="680" y="654.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="bold" text-anchor="start">CertificateRequest (client certificate required)</text>
+<text x="680" y="716.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#475569" font-weight="normal" text-anchor="start">server asks the client to prove its identity (require_certificate true)</text>
+<polyline points="600,790 1790,790" fill="none" stroke="#1D4ED8" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#arr-1D4ED8)"/>
+<circle cx="640" cy="764" r="19" fill="#1D4ED8"/><text x="640" y="770.1" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#FFFFFF" font-weight="bold" text-anchor="middle">5</text>
+<text x="680" y="754.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="bold" text-anchor="start">Certificate (sensor01.crt) + CertificateVerify</text>
+<text x="680" y="816.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#475569" font-weight="normal" text-anchor="start">sensor01.crt is public; CertificateVerify is signed using sensor01.key (private key never sent)</text>
+<rect x="640" y="840" width="1100" height="92" rx="12" fill="#EFF6FF" stroke="#0F766E" stroke-width="2"/>
+<text x="660" y="874.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F766E" font-weight="bold" text-anchor="start">Mosquitto verifies sensor01.crt using /etc/mosquitto/certs/ca.crt:</text>
+<text x="660" y="902.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">CA signature OK?   not expired?   not in crl.pem?   -&gt; CN=sensor01 becomes username; ACL allows only campus/sensor01/telemetry</text>
+<polyline points="1790,980 600,980" fill="none" stroke="#15803D" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#arr-15803D)"/>
+<circle cx="1760" cy="954" r="19" fill="#15803D"/><text x="1760" y="960.1" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#FFFFFF" font-weight="bold" text-anchor="middle">6</text>
+<text x="680" y="944.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="bold" text-anchor="start">Finished — both derive session keys</text>
+<text x="680" y="1006.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#475569" font-weight="normal" text-anchor="start">TLS handshake complete; all following MQTT bytes are encrypted</text>
+<polyline points="600,1090 1790,1090" fill="none" stroke="#0F766E" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#arr-0F766E)"/>
+<circle cx="640" cy="1064" r="19" fill="#0F766E"/><text x="640" y="1070.1" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#FFFFFF" font-weight="bold" text-anchor="middle">7</text>
+<text x="680" y="1054.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="bold" text-anchor="start">Encrypted PUBLISH (MQTT)  topic: campus/sensor01/telemetry</text>
+<text x="680" y="1116.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#475569" font-weight="normal" text-anchor="start">payload: JSON sensor reading (temp_c, humidity, distance_cm, ir, tamper, state, ts) every 1 s</text>
+<rect x="1940" y="1040" width="420" height="170" rx="14" fill="#FFF7ED" stroke="#B45309" stroke-width="2"/>
+<text x="1960" y="1075.0" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#B45309" font-weight="bold" text-anchor="start">Mosquitto routes message to</text>
+<text x="1960" y="1105.0" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">subscribers that match topic:</text>
+<text x="1960" y="1132.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">• bridge.service -&gt; campus/+/telemetry</text>
+<text x="1960" y="1152.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">• Node-RED -&gt; campus/+/telemetry</text>
+<polyline points="1800,1130 1940,1130" fill="none" stroke="#B45309" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#arr-B45309)"/>
+<rect x="40" y="1370" width="2320" height="230" rx="16" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2.4"/>
+<text x="64" y="1406.0" font-family="Segoe UI, Arial, sans-serif" font-size="21" fill="#B91C1C" font-weight="bold" text-anchor="start">IF A CHECK FAILS — what happens to the system</text>
+<rect x="60" y="1430" width="540" height="145" rx="10" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.8"/>
+<text x="76" y="1462.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#B91C1C" font-weight="bold" text-anchor="start">No CA / wrong CA in ESP32</text>
+<text x="76" y="1492.0" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#0F172A" font-weight="normal" text-anchor="start">Cannot verify server.crt -&gt; TLS handshake fails -&gt;</text>
+<text x="76" y="1510.9" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#0F172A" font-weight="normal" text-anchor="start">[MQTT] FAILED rc=-2; no publish; MySQL stops; telemetry stale</text>
+<rect x="640" y="1430" width="540" height="145" rx="10" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.8"/>
+<text x="656" y="1462.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#B91C1C" font-weight="bold" text-anchor="start">No client certificate</text>
+<text x="656" y="1492.0" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#0F172A" font-weight="normal" text-anchor="start">Mosquitto rejects connection (protocol error /</text>
+<text x="656" y="1510.9" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#0F172A" font-weight="normal" text-anchor="start">connection lost) -&gt; logshipper event mqtt_tls_fail</text>
+<rect x="1220" y="1430" width="540" height="145" rx="10" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.8"/>
+<text x="1236" y="1462.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#B91C1C" font-weight="bold" text-anchor="start">Revoked cert (CRL)</text>
+<text x="1236" y="1492.0" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#0F172A" font-weight="normal" text-anchor="start">Mosquitto rejects on handshake (rc 7 / connection lost);</text>
+<text x="1236" y="1510.9" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#0F172A" font-weight="normal" text-anchor="start">nginx returns HTTP 400; other certificates still work</text>
+<rect x="1800" y="1430" width="540" height="145" rx="10" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.8"/>
+<text x="1816" y="1462.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#B91C1C" font-weight="bold" text-anchor="start">Wrong IP/SAN in server.crt</text>
+<text x="1816" y="1492.0" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#0F172A" font-weight="normal" text-anchor="start">ESP32 compares connected IP with SAN list; missing IP -&gt;</text>
+<text x="1816" y="1510.9" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#0F172A" font-weight="normal" text-anchor="start">certificate verify failed (same as rc=-2)</text>
+</svg>

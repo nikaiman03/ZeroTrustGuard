@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="2210" viewBox="0 0 2400 2210">
+<defs><marker id="arr-0F766E" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#0F766E"/></marker>
+<marker id="arr-1D4ED8" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#1D4ED8"/></marker>
+<marker id="arr-15803D" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+<marker id="arr-6D28D9" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#6D28D9"/></marker>
+<marker id="arr-B45309" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker>
+<marker id="arr-B91C1C" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<marker id="arr-334155" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<rect width="2400" height="2210" fill="#FFFFFF"/>
+<text x="44" y="58.0" font-family="Segoe UI, Arial, sans-serif" font-size="34" fill="#0F172A" font-weight="bold" text-anchor="start">Diagram 5 - What travels on every hop (protocol, port, security check, payload example)</text>
+<text x="44" y="92.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#475569" font-weight="normal" text-anchor="start">Use this table when someone asks: 'What exactly is sent between A and B?'</text>
+<rect x="40" y="120" width="2320" height="70" rx="10" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+<text x="60" y="162.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#0F172A" font-weight="bold" text-anchor="start">#</text>
+<text x="110" y="162.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#0F172A" font-weight="bold" text-anchor="start">FROM -&gt; TO</text>
+<text x="520" y="162.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#0F172A" font-weight="bold" text-anchor="start">PROTOCOL / PORT</text>
+<text x="860" y="162.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#0F172A" font-weight="bold" text-anchor="start">AUTH / POLICY CHECKED</text>
+<text x="1390" y="162.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#0F172A" font-weight="bold" text-anchor="start">WHAT IS CARRIED (payload example)</text>
+<rect x="40" y="210" width="2320" height="170" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="60" y="246.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#0F766E" font-weight="bold" text-anchor="start">1</text>
+<text x="105" y="242.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="bold" text-anchor="start">ESP32 -&gt; laptop Wi-Fi IP :8883</text>
+<text x="105" y="262.5" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="bold" text-anchor="start">(-&gt; VMware NAT -&gt; VM :8883)</text>
+<text x="520" y="242.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">TCP -&gt; TLS 1.2 -&gt;</text>
+<text x="520" y="262.5" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">MQTT 3.1.1 PUBLISH</text>
+<text x="520" y="282.9" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">port 8883</text>
+<text x="860" y="242.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">mTLS: ESP32 verifies server.crt with CA_CERT</text>
+<text x="860" y="261.4" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">(CA signature, dates via NTP, SAN contains IP);</text>
+<text x="860" y="280.9" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">Mosquitto verifies sensor01.crt + CRL;</text>
+<text x="860" y="300.3" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">CN=sensor01 -&gt; username sensor01 -&gt; ACL</text>
+<text x="860" y="319.7" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">(write campus/sensor01/telemetry only)</text>
+<text x="1390" y="242.0" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">topic: campus/sensor01/telemetry</text>
+<text x="1390" y="261.1" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">{"device":"sensor01","temp_c":31.3,"humidity":68.3,</text>
+<text x="1390" y="280.3" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start"> "distance_cm":55.3,"ir":0,"tamper":false,"state":"secure","ts":1797435000}</text>
+<rect x="40" y="388" width="2320" height="158" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="60" y="424.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#0F766E" font-weight="bold" text-anchor="start">2</text>
+<text x="105" y="420.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="bold" text-anchor="start">Laptop :8883 -&gt; VM ens37</text>
+<text x="105" y="440.5" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="bold" text-anchor="start">192.168.24.131:8883</text>
+<text x="520" y="420.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">TCP port forward</text>
+<text x="520" y="440.5" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">(VMware NAT,</text>
+<text x="520" y="460.9" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">vmnetnat.conf)</text>
+<text x="860" y="420.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">Transparent forward; TLS terminates at Mosquitto</text>
+<text x="860" y="439.4" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">inside VM. Requires laptop firewall rule and</text>
+<text x="860" y="458.9" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">Avast Firewall OFF / allow vmnat.exe.</text>
+<text x="1390" y="420.0" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">Same encrypted TLS stream (MQTT bytes).</text>
+<text x="1390" y="439.1" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">Laptop does NOT decrypt device traffic.</text>
+<rect x="40" y="554" width="2320" height="158" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="60" y="590.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#0F766E" font-weight="bold" text-anchor="start">3</text>
+<text x="105" y="586.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="bold" text-anchor="start">Mosquitto -&gt; bridge.service</text>
+<text x="105" y="606.5" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="bold" text-anchor="start">(inside Ubuntu VM)</text>
+<text x="520" y="586.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">MQTT/TLS 8883</text>
+<text x="520" y="606.5" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">(loopback/NAT)</text>
+<text x="520" y="626.9" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">SUBSCRIBE + deliver</text>
+<text x="860" y="586.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">bridge client presents bridge.crt/key.</text>
+<text x="860" y="605.4" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">ACL: user bridge read campus/+/telemetry</text>
+<text x="860" y="624.9" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">Broker routes published messages to subscriber.</text>
+<text x="1390" y="586.0" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">MQTT PUBLISH messages on campus/sensor01/telemetry</text>
+<text x="1390" y="605.1" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">(JSON sensor reading) — broker decrypted it from TLS.</text>
+<rect x="40" y="720" width="2320" height="158" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="60" y="756.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#0F766E" font-weight="bold" text-anchor="start">4</text>
+<text x="105" y="752.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="bold" text-anchor="start">bridge -&gt; nginx</text>
+<text x="105" y="772.5" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="bold" text-anchor="start">192.168.50.1:8443</text>
+<text x="105" y="792.9" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="bold" text-anchor="start">(over VMnet1 host-only)</text>
+<text x="520" y="752.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">HTTPS (TLS 1.2)</text>
+<text x="520" y="772.5" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">mTLS POST</text>
+<text x="520" y="792.9" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">port 8443</text>
+<text x="860" y="752.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">nginx requires client cert; whitelist CN=bridge;</text>
+<text x="860" y="771.4" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">origin binding bridge-&gt;Cbridge; CRL check;</text>
+<text x="860" y="790.9" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">logs CN/origin/method/uri/status/rsc to onem2m.json</text>
+<text x="1390" y="752.0" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">POST /Mobius/sensor01/telemetry</text>
+<text x="1390" y="771.1" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">X-M2M-Origin: Cbridge · X-M2M-RI: 123</text>
+<text x="1390" y="790.3" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">Content-Type: application/json;ty=4</text>
+<text x="1390" y="809.4" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">{ "m2m:cin": { "con": "&lt;sensor JSON string&gt;" } }</text>
+<rect x="40" y="886" width="2320" height="158" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="60" y="922.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#0F766E" font-weight="bold" text-anchor="start">5</text>
+<text x="105" y="918.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="bold" text-anchor="start">nginx -&gt; Mobius</text>
+<text x="105" y="938.5" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="bold" text-anchor="start">127.0.0.1:7579</text>
+<text x="520" y="918.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">HTTP/1.1</text>
+<text x="520" y="938.5" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">localhost proxy</text>
+<text x="520" y="958.9" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">port 7579</text>
+<text x="860" y="918.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">Mobius trusts request after nginx; checks</text>
+<text x="860" y="937.4" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">X-M2M-Origin Cbridge against ACP acp-telemetry:</text>
+<text x="860" y="956.9" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">Cbridge has acop 1 (CREATE) on sensor01/telemetry.</text>
+<text x="860" y="976.3" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">Otherwise -&gt; 403 / RSC 4103.</text>
+<text x="1390" y="918.0" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">oneM2M CREATE Content Instance request</text>
+<text x="1390" y="937.1" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">resource path /Mobius/sensor01/telemetry</text>
+<text x="1390" y="956.3" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">Origin: Cbridge · ty=4</text>
+<rect x="40" y="1052" width="2320" height="158" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="60" y="1088.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#0F766E" font-weight="bold" text-anchor="start">6</text>
+<text x="105" y="1084.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="bold" text-anchor="start">Mobius &lt;-&gt; MySQL</text>
+<text x="105" y="1104.5" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="bold" text-anchor="start">127.0.0.1:3306</text>
+<text x="520" y="1084.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">MySQL protocol</text>
+<text x="520" y="1104.5" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">(TLS connection)</text>
+<text x="520" y="1124.9" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">schema mobiusdb</text>
+<text x="860" y="1084.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">Device DB account (root config) with TLS;</text>
+<text x="860" y="1103.4" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">SQL privileges limited to mobiusdb.</text>
+<text x="860" y="1122.9" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">Mobius writes cin row; dashboard reads views.</text>
+<text x="1390" y="1084.0" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">INSERT INTO cin (..., con, cr) VALUES (...,'&lt;sensor JSON&gt;','Cbridge')</text>
+<text x="1390" y="1103.1" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">RSC back to caller: 2001 Created</text>
+<text x="1390" y="1122.3" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">SELECT for oneM2M retrieve / dashboard views</text>
+<rect x="40" y="1218" width="2320" height="170" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="60" y="1254.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#0F766E" font-weight="bold" text-anchor="start">7</text>
+<text x="105" y="1250.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="bold" text-anchor="start">Mobius -&gt; Node-RED</text>
+<text x="105" y="1270.5" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="bold" text-anchor="start">127.0.0.1:1880</text>
+<text x="520" y="1250.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">HTTP POST</text>
+<text x="520" y="1270.5" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">/onem2m/notify</text>
+<text x="520" y="1290.9" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">port 1880</text>
+<text x="860" y="1250.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">oneM2M subscription sub-acp / sub-readings</text>
+<text x="860" y="1269.4" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">notify URI http://127.0.0.1:1880/onem2m/notify</text>
+<text x="860" y="1288.9" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">(local loopback only)</text>
+<text x="1390" y="1250.0" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">JSON notification: resource / event type /</text>
+<text x="1390" y="1269.1" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">timestamps. Node-RED acp-watch checks ACP changes</text>
+<text x="1390" y="1288.3" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">-&gt; alert acp-changed (critical).</text>
+<rect x="40" y="1396" width="2320" height="158" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="60" y="1432.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#0F766E" font-weight="bold" text-anchor="start">8</text>
+<text x="105" y="1428.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="bold" text-anchor="start">Node-RED -&gt; InfluxDB</text>
+<text x="105" y="1448.5" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="bold" text-anchor="start">127.0.0.1:8086</text>
+<text x="520" y="1428.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">HTTP API</text>
+<text x="520" y="1448.5" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">/api/v2/write</text>
+<text x="520" y="1468.9" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">port 8086</text>
+<text x="860" y="1428.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">Authorization: Token INFLUX_TOKEN</text>
+<text x="860" y="1447.4" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">org=grp3 · bucket=security (30-day retention)</text>
+<text x="860" y="1466.9" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">Written via shared node to-influx / alert-out.</text>
+<text x="1390" y="1428.0" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">Line protocol, e.g.</text>
+<text x="1390" y="1447.1" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">telemetry,device=sensor01 temp_c=31.3,humidity=68.3,</text>
+<text x="1390" y="1466.3" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">distance_cm=55.3,ir=0,tamper=0,state="secure"</text>
+<text x="1390" y="1485.4" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">alerts,rule=rate-anomaly,severity=high,source=sensor01 detail="..."</text>
+<rect x="40" y="1562" width="2320" height="170" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="60" y="1598.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#0F766E" font-weight="bold" text-anchor="start">9</text>
+<text x="105" y="1594.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="bold" text-anchor="start">InfluxDB -&gt; Grafana :3000</text>
+<text x="105" y="1614.5" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="bold" text-anchor="start">&amp; Dashboard :8090</text>
+<text x="520" y="1594.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">InfluxDB query API</text>
+<text x="520" y="1614.5" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">(FluX) over HTTP</text>
+<text x="520" y="1634.9" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">port 8086</text>
+<text x="860" y="1594.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">Grafana datasource token; dashboard server.</text>
+<text x="860" y="1613.4" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">Dashboard also queries MySQL views</text>
+<text x="860" y="1632.9" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">+ reads nginx log file + TCP probes.</text>
+<text x="1390" y="1594.0" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">Flux query (range, filter measurement, aggregate/pivot)</text>
+<text x="1390" y="1613.1" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">-&gt; rows used to draw panels/charts.</text>
+<text x="1390" y="1632.3" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">dashboard /api/overview JSON refreshed every 1 s.</text>
+<rect x="40" y="1740" width="2320" height="158" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="60" y="1776.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#0F766E" font-weight="bold" text-anchor="start">10</text>
+<text x="105" y="1772.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="bold" text-anchor="start">VM logs -&gt; logshipper -&gt;</text>
+<text x="105" y="1792.5" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="bold" text-anchor="start">Mosquitto :8883 -&gt; Node-RED</text>
+<text x="520" y="1772.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">file tail + journalctl</text>
+<text x="520" y="1792.5" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">-&gt; MQTT/TLS 8883</text>
+<text x="520" y="1812.9" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">PUBLISH secmon/#</text>
+<text x="860" y="1772.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">logshipper user with SupplementaryGroups</text>
+<text x="860" y="1791.4" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">adm systemd-journal mosquitto</text>
+<text x="860" y="1810.9" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">logshipper.crt/key · ACL write secmon/#</text>
+<text x="1390" y="1772.0" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">JSON event on secmon/&lt;host&gt;/events:</text>
+<text x="1390" y="1791.1" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">{"host":"...","ts":...,"type":"mqtt_acl_deny",</text>
+<text x="1390" y="1810.3" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start"> "source":"mosquitto","identity":"...",</text>
+<text x="1390" y="1829.4" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start"> "detail":"Denied PUBLISH..."}</text>
+<rect x="40" y="1906" width="2320" height="170" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="60" y="1942.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#0F766E" font-weight="bold" text-anchor="start">11</text>
+<text x="105" y="1938.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="bold" text-anchor="start">Admin laptop -&gt; Ubuntu VM</text>
+<text x="105" y="1958.5" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="bold" text-anchor="start">192.168.50.10:22</text>
+<text x="520" y="1938.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">SSH over TCP 22</text>
+<text x="520" y="1958.5" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">(VMnet1 host-only)</text>
+<text x="860" y="1938.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">SSH key-only: ED25519 key</text>
+<text x="860" y="1957.4" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">PasswordAuthentication no · PermitRootLogin no</text>
+<text x="860" y="1976.9" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">fail2ban sshd: 5 retries within 10 min -&gt; ban</text>
+<text x="1390" y="1938.0" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">Encrypted SSH session (commands, output);</text>
+<text x="1390" y="1957.1" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">admin certificate/key management, service checks.</text>
+<rect x="40" y="2084" width="2320" height="158" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="60" y="2120.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#0F766E" font-weight="bold" text-anchor="start">12</text>
+<text x="105" y="2116.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="bold" text-anchor="start">Browser -&gt; Grafana :3000</text>
+<text x="105" y="2136.5" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="bold" text-anchor="start">&amp; Dashboard :8090</text>
+<text x="520" y="2116.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">HTTP localhost</text>
+<text x="520" y="2136.5" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1D4ED8" font-weight="bold" text-anchor="start">127.0.0.1</text>
+<text x="860" y="2116.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">Grafana login + RBAC: secadmin Admin;</text>
+<text x="860" y="2135.4" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">operator / auditor Viewer (edit -&gt; 403).</text>
+<text x="860" y="2154.9" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">Custom dashboard bound 127.0.0.1 only.</text>
+<text x="1390" y="2116.0" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">Grafana serves dashboard HTML/JSON panels.</text>
+<text x="1390" y="2135.1" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">Dashboard serves HTML/JS and /api/overview JSON</text>
+<text x="1390" y="2154.3" font-family="Consolas, monospace" font-size="14.5" fill="#0F5132" font-weight="normal" text-anchor="start">(sensor latest, alerts, events, services).</text>
+</svg>

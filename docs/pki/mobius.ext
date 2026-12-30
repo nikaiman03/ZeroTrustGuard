@@ -1,0 +1,6 @@
+basicConstraints = CA:FALSE
+keyUsage = critical, digitalSignature
+extendedKeyUsage = serverAuth
+subjectAltName = DNS:mobius.grp3.lab, IP:192.168.50.1
+authorityKeyIdentifier = keyid
+subjectKeyIdentifier = hash

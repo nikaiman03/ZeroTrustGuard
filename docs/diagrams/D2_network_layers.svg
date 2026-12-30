@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="2190" viewBox="0 0 2200 2190">
+<defs><marker id="arr-0F766E" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#0F766E"/></marker>
+<marker id="arr-1D4ED8" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#1D4ED8"/></marker>
+<marker id="arr-15803D" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+<marker id="arr-6D28D9" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#6D28D9"/></marker>
+<marker id="arr-B45309" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker>
+<marker id="arr-B91C1C" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<marker id="arr-334155" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<rect width="2200" height="2190" fill="#FFFFFF"/>
+<text x="44" y="58.0" font-family="Segoe UI, Arial, sans-serif" font-size="34" fill="#0F172A" font-weight="bold" text-anchor="start">Diagram 2 - Network topology by layers (every IP, interface, port and its purpose)</text>
+<text x="44" y="92.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#475569" font-weight="normal" text-anchor="start">Light theme · read top to bottom: ESP32 Wi-Fi -&gt; laptop entry -&gt; VMware NAT -&gt; Ubuntu gateway -&gt; VMnet1 -&gt; Windows loopback</text>
+<rect x="40" y="120" width="2120" height="310" rx="18" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2.4"/>
+<text x="62" y="156.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#3B82F6" font-weight="bold" text-anchor="start">1 · PHYSICAL / WI-FI LAN (2.4 GHz)</text>
+<rect x="40" y="500" width="2120" height="260" rx="18" fill="#F0F9FF" stroke="#0284C7" stroke-width="2.4"/>
+<text x="62" y="536.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#0284C7" font-weight="bold" text-anchor="start">2 · LAPTOP HOST ENTRY (Windows 11 · Wi-Fi side)</text>
+<rect x="40" y="830" width="2120" height="290" rx="18" fill="#FAF5FF" stroke="#7C3AED" stroke-width="2.4"/>
+<text x="62" y="866.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#7C3AED" font-weight="bold" text-anchor="start">3 · VMware NAT network 192.168.24.0/24 (ingress path + VM internet)</text>
+<rect x="40" y="1190" width="2120" height="320" rx="18" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.4"/>
+<text x="62" y="1226.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#16A34A" font-weight="bold" text-anchor="start">4 · UBUNTU VM GATEWAY 192.168.50.10 · ens33 (host-only side)</text>
+<rect x="40" y="1580" width="2120" height="240" rx="18" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.4"/>
+<text x="62" y="1616.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#16A34A" font-weight="bold" text-anchor="start">5 · VMnet1 host-only 192.168.50.0/24 (internal VM &lt;-&gt; host path)</text>
+<rect x="40" y="1890" width="2120" height="260" rx="18" fill="#FAF5FF" stroke="#7C3AED" stroke-width="2.4"/>
+<text x="62" y="1926.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#7C3AED" font-weight="bold" text-anchor="start">6 · WINDOWS LOOPBACK 127.0.0.1 (internal server + monitoring services)</text>
+<rect x="70" y="175" width="420" height="220" rx="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<text x="90" y="209.0" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#0F766E" font-weight="bold" text-anchor="start">ESP32 DevKit — sensor01</text>
+<text x="90" y="243.0" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start">Wi-Fi client (2.4 GHz only)</text>
+<text x="90" y="267.1" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start">DHCP IP e.g. 192.168.1.120</text>
+<text x="90" y="291.3" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start">mTLS client cert sensor01</text>
+<text x="90" y="315.4" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start">JSON publish every 1 s</text>
+<rect x="640" y="175" width="400" height="220" rx="12" fill="#FFFFFF" stroke="#B45309" stroke-width="2.2"/>
+<text x="660" y="209.0" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#B45309" font-weight="bold" text-anchor="start">Phone hotspot (Wi-Fi 2.4 GHz)</text>
+<text x="660" y="243.0" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start">SSID: MARIAM_2.4GHz / Nk Wifi?</text>
+<text x="660" y="267.1" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start">DHCP server: gives IP to laptop + ESP32</text>
+<text x="660" y="291.3" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start">Gateway to internet (NTP time sync)</text>
+<rect x="1210" y="175" width="420" height="220" rx="12" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>
+<text x="1230" y="209.0" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#1D4ED8" font-weight="bold" text-anchor="start">Laptop — Wi-Fi interface</text>
+<text x="1230" y="243.0" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start">Wi-Fi IP e.g. 192.168.1.68 / 10.x / 11.x</text>
+<text x="1230" y="267.1" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start">Same LAN as ESP32</text>
+<text x="1230" y="291.3" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start">(If IP changes -&gt; update SAN + firewall +</text>
+<text x="1230" y="315.4" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start">secrets.h + re-flash ESP32)</text>
+<rect x="1710" y="175" width="420" height="220" rx="12" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.2"/>
+<text x="1730" y="209.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#B91C1C" font-weight="bold" text-anchor="start">Note: campus 5 GHz Wi-Fi</text>
+<text x="1730" y="243.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">ESP32 radio supports 2.4 GHz only.</text>
+<text x="1730" y="265.7" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">5 GHz / WPA3-H2E-only SSID (e.g.</text>
+<text x="1730" y="288.4" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">UniKL MIIT 2026) cannot be joined.</text>
+<text x="1730" y="311.2" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">Use 2.4 GHz hotspot for demo.</text>
+<polyline points="490,285 640,285" fill="none" stroke="#B45309" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#arr-B45309)"/>
+<rect x="505" y="230" width="99.36000000000001" height="45.1" rx="7" fill="#FFFFFF" stroke="#B45309" stroke-width="1.2"/>
+<text x="511" y="248.3" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#B45309" font-weight="normal" text-anchor="start">Wi-Fi 802.11</text>
+<text x="511" y="265.9" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#B45309" font-weight="normal" text-anchor="start">DHCP</text>
+<polyline points="1040,285 1210,285" fill="none" stroke="#1D4ED8" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#arr-1D4ED8)"/>
+<rect x="1050" y="230" width="92.08000000000001" height="45.1" rx="7" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.2"/>
+<text x="1056" y="248.3" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1D4ED8" font-weight="normal" text-anchor="start">LAN</text>
+<text x="1056" y="265.9" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1D4ED8" font-weight="normal" text-anchor="start">same subnet</text>
+<rect x="70" y="555" width="480" height="170" rx="12" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>
+<text x="90" y="589.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#1D4ED8" font-weight="bold" text-anchor="start">Laptop Wi-Fi IP :8883</text>
+<text x="90" y="623.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">VMware NAT Service listens on 0.0.0.0:8883</text>
+<text x="90" y="645.7" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">(Windows Firewall rule: MQTT-TLS-8883-ESP32</text>
+<text x="90" y="668.4" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start"> allows hotspot subnet(s))</text>
+<text x="90" y="691.2" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">ESP32 connects to laptopIP:8883</text>
+<rect x="600" y="555" width="460" height="170" rx="12" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.2"/>
+<text x="620" y="589.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#B91C1C" font-weight="bold" text-anchor="start">Windows Firewall + Avast</text>
+<text x="620" y="623.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">Windows Firewall: allow inbound TCP 8883</text>
+<text x="620" y="645.7" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">from hotspot subnet(s)</text>
+<text x="620" y="668.4" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">Avast Firewall: OFF or allow vmnat.exe /</text>
+<text x="620" y="691.2" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">TCP 8883 (otherwise connections are dropped)</text>
+<rect x="1120" y="555" width="480" height="170" rx="12" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+<text x="1140" y="589.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#6D28D9" font-weight="bold" text-anchor="start">VMware NAT Service (vmnat.exe)</text>
+<text x="1140" y="623.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">Reads C:\ProgramData\VMware\vmnetnat.conf</text>
+<text x="1140" y="645.7" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">[incomingtcp]</text>
+<text x="1140" y="668.4" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">8883 = 192.168.24.131:8883</text>
+<text x="1140" y="691.2" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">Forwards host:8883 -&gt; VM NAT NIC :8883</text>
+<rect x="1660" y="555" width="470" height="170" rx="12" fill="#FFFFFF" stroke="#334155" stroke-width="2.2"/>
+<text x="1680" y="589.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#334155" font-weight="bold" text-anchor="start">Other host interfaces</text>
+<text x="1680" y="623.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">192.168.50.1 = VMnet1 host-only IP</text>
+<text x="1680" y="645.7" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">(used for nginx :8443 from VM)</text>
+<text x="1680" y="668.4" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">127.0.0.1 = loopback for internal services</text>
+<text x="1680" y="691.2" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">Wi-Fi IP = device ingress only</text>
+<rect x="70" y="885" width="470" height="200" rx="12" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+<text x="90" y="919.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#6D28D9" font-weight="bold" text-anchor="start">Laptop virtual NIC (VMnet8)</text>
+<text x="90" y="953.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">192.168.24.1 (VMware NAT gateway)</text>
+<text x="90" y="975.7" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">Port forward rule: :8883 -&gt; 192.168.24.131:8883</text>
+<text x="90" y="998.4" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">Also acts as default gateway for VM</text>
+<text x="90" y="1021.2" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">to reach internet (NTP, apt, updates).</text>
+<rect x="610" y="885" width="440" height="200" rx="12" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+<text x="630" y="919.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#6D28D9" font-weight="bold" text-anchor="start">VMware NAT router</text>
+<text x="630" y="953.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">NAT translation + DHCP for 192.168.24.0/24</text>
+<text x="630" y="975.7" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">Inbound forwarded port 8883 is handed</text>
+<text x="630" y="998.4" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">to VM ens37 only.</text>
+<text x="630" y="1021.2" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">This network is separate from VMnet1.</text>
+<rect x="1120" y="885" width="470" height="200" rx="12" fill="#FFFFFF" stroke="#15803D" stroke-width="2.2"/>
+<text x="1140" y="919.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#15803D" font-weight="bold" text-anchor="start">Ubuntu VM — ens37 (NAT NIC)</text>
+<text x="1140" y="953.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">IP: 192.168.24.131 /24</text>
+<text x="1140" y="975.7" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">Mosquitto listener :8883 receives the</text>
+<text x="1140" y="998.4" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">forwarded ESP32 TLS connection here.</text>
+<text x="1140" y="1021.2" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">Outbound internet also uses this NIC.</text>
+<rect x="1660" y="885" width="470" height="200" rx="12" fill="#FFFFFF" stroke="#B45309" stroke-width="2.2"/>
+<text x="1680" y="919.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#B45309" font-weight="bold" text-anchor="start">Why NAT is separated from VMnet1</text>
+<text x="1680" y="953.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">Device ingress path (ESP32 -&gt; 8883) stays</text>
+<text x="1680" y="975.7" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">on NAT network.</text>
+<text x="1680" y="998.4" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">Internal oneM2M/admin path (bridge -&gt; nginx)</text>
+<text x="1680" y="1021.2" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">stays on VMnet1 host-only 192.168.50.0/24.</text>
+<rect x="70" y="1245" width="440" height="230" rx="12" fill="#FFFFFF" stroke="#15803D" stroke-width="2.2"/>
+<text x="90" y="1279.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#15803D" font-weight="bold" text-anchor="start">Mosquitto 2.0.22 broker</text>
+<text x="90" y="1313.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">listener 8883: TLS 1.2 + client cert required</text>
+<text x="90" y="1335.7" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  ca.crt / server.crt (gw.grp3.lab) / server.key</text>
+<text x="90" y="1358.4" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  crl.pem checked</text>
+<text x="90" y="1381.2" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  use_identity_as_username -&gt; CN=sensor01</text>
+<text x="90" y="1403.9" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">listener 8884: PSK (lab only)</text>
+<text x="90" y="1426.6" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">port 1883 CLOSED on Ubuntu</text>
+<rect x="550" y="1245" width="430" height="230" rx="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<text x="570" y="1279.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#0F766E" font-weight="bold" text-anchor="start">bridge.service</text>
+<text x="570" y="1313.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">user bridge · cert bridge.crt/.key</text>
+<text x="570" y="1335.7" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">origin Cbridge</text>
+<text x="570" y="1358.4" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">subscribes MQTT campus/+/telemetry</text>
+<text x="570" y="1381.2" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">POST https://mobius.grp3.lab:8443/</text>
+<text x="570" y="1403.9" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">Mobius/&lt;device&gt;/telemetry (ty=4 CIN)</text>
+<rect x="1010" y="1245" width="430" height="230" rx="12" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+<text x="1030" y="1279.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#6D28D9" font-weight="bold" text-anchor="start">logshipper.service</text>
+<text x="1030" y="1313.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">user logshipper · cert logshipper.crt/.key</text>
+<text x="1030" y="1335.7" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">reads mosquitto.log + journalctl</text>
+<text x="1030" y="1358.4" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">publishes MQTT/TLS secmon/&lt;host&gt;/events</text>
+<text x="1030" y="1381.2" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">(events: mqtt_tls_fail, mqtt_acl_deny,</text>
+<text x="1030" y="1403.9" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">ssh_invalid_user, ...)</text>
+<rect x="1470" y="1245" width="430" height="230" rx="12" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>
+<text x="1490" y="1279.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#1D4ED8" font-weight="bold" text-anchor="start">Gateway hardening</text>
+<text x="1490" y="1313.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">SSH key-only (port 22, VMnet1 only)</text>
+<text x="1490" y="1335.7" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">ufw: default deny; allow 22, 8883, 8884</text>
+<text x="1490" y="1358.4" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">fail2ban sshd (5 retries -&gt; ban)</text>
+<text x="1490" y="1381.2" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">No 1883 listener on Ubuntu</text>
+<rect x="70" y="1635" width="620" height="165" rx="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<text x="90" y="1669.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#0F766E" font-weight="bold" text-anchor="start">Windows host — VMnet1 interface</text>
+<text x="90" y="1703.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">IP: 192.168.50.1 /24</text>
+<text x="90" y="1725.7" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">nginx 1.28.1 listens 0.0.0.0:8443</text>
+<text x="90" y="1748.4" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">hosts file: 192.168.50.1 mobius.grp3.lab</text>
+<text x="90" y="1771.2" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">Windows Firewall rule allows 8443 from VMnet1</text>
+<rect x="820" y="1635" width="620" height="165" rx="12" fill="#FFFFFF" stroke="#15803D" stroke-width="2.2"/>
+<text x="840" y="1669.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#15803D" font-weight="bold" text-anchor="start">Ubuntu VM — ens33 interface</text>
+<text x="840" y="1703.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">IP: 192.168.50.10 /24</text>
+<text x="840" y="1725.7" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">bridge connects to mobius.grp3.lab:8443 (nginx)</text>
+<text x="840" y="1748.4" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">Node-RED (Windows) connects to gw.grp3.lab:8883</text>
+<text x="840" y="1771.2" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">via this host-only path</text>
+<rect x="1560" y="1635" width="570" height="165" rx="12" fill="#FFFFFF" stroke="#B45309" stroke-width="2.2"/>
+<text x="1580" y="1669.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#B45309" font-weight="bold" text-anchor="start">Why host-only is useful</text>
+<text x="1580" y="1703.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">No internet / no hotspot exposure here.</text>
+<text x="1580" y="1725.7" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">Only laptop and VM share this link.</text>
+<text x="1580" y="1748.4" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">Admin &amp; oneM2M traffic cannot be sniffed</text>
+<text x="1580" y="1771.2" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">from Wi-Fi; firewall rules stay narrow.</text>
+<rect x="70" y="1945" width="245" height="165" rx="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<text x="90" y="1979.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#0F766E" font-weight="bold" text-anchor="start">nginx :8443</text>
+<text x="90" y="2013.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">mTLS reverse proxy</text>
+<text x="90" y="2033.6" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">-&gt; Mobius 7579</text>
+<text x="90" y="2054.2" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">origin binding + CRL</text>
+<rect x="327" y="1945" width="245" height="165" rx="12" fill="#FFFFFF" stroke="#15803D" stroke-width="2.2"/>
+<text x="347" y="1979.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#15803D" font-weight="bold" text-anchor="start">Mobius :7579</text>
+<text x="347" y="2013.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">oneM2M CSE</text>
+<text x="347" y="2033.6" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">AE/CNT/CIN/ACP/SUB</text>
+<text x="347" y="2054.2" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">bind 127.0.0.1</text>
+<rect x="584" y="1945" width="245" height="165" rx="12" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>
+<text x="604" y="1979.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#1D4ED8" font-weight="bold" text-anchor="start">MySQL :3306</text>
+<text x="604" y="2013.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">mobiusdb</text>
+<text x="604" y="2033.6" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">cin JSON + views</text>
+<text x="604" y="2054.2" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">TLS clients</text>
+<rect x="841" y="1945" width="245" height="165" rx="12" fill="#FFFFFF" stroke="#B45309" stroke-width="2.2"/>
+<text x="861" y="1979.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#B45309" font-weight="bold" text-anchor="start">Node-RED :1880</text>
+<text x="861" y="2013.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">monitoring flows</text>
+<text x="861" y="2033.6" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">rules -&gt; InfluxDB</text>
+<text x="861" y="2054.2" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">notify receiver</text>
+<rect x="1098" y="1945" width="245" height="165" rx="12" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+<text x="1118" y="1979.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#6D28D9" font-weight="bold" text-anchor="start">InfluxDB :8086</text>
+<text x="1118" y="2013.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">bucket security</text>
+<text x="1118" y="2033.6" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">measurements</text>
+<text x="1118" y="2054.2" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">30-day retention</text>
+<rect x="1355" y="1945" width="245" height="165" rx="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<text x="1375" y="1979.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#0F766E" font-weight="bold" text-anchor="start">Grafana :3000</text>
+<text x="1375" y="2013.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">dashboard</text>
+<text x="1375" y="2033.6" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">grp3-security</text>
+<text x="1375" y="2054.2" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">RBAC</text>
+<rect x="1612" y="1945" width="245" height="165" rx="12" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>
+<text x="1632" y="1979.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#1D4ED8" font-weight="bold" text-anchor="start">Dashboard :8090</text>
+<text x="1632" y="2013.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">node.js web UI</text>
+<text x="1632" y="2033.6" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">MySQL + Influx +</text>
+<text x="1632" y="2054.2" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">nginx log + probes</text>
+<rect x="1869" y="1945" width="245" height="165" rx="12" fill="#FFFFFF" stroke="#334155" stroke-width="2.2"/>
+<text x="1889" y="1979.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#334155" font-weight="bold" text-anchor="start">Workbench</text>
+<text x="1889" y="2013.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">MySQL client</text>
+<text x="1889" y="2033.6" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">queries views</text>
+<text x="1889" y="2054.2" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0F172A" font-weight="normal" text-anchor="start">tables (admin)</text>
+<polyline points="640,430 640,500" fill="none" stroke="#B45309" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#arr-B45309)"/>
+<rect x="665" y="445" width="405.12000000000006" height="28.225" rx="7" fill="#FFFFFF" stroke="#B45309" stroke-width="1.2"/>
+<text x="671" y="463.8" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#B45309" font-weight="bold" text-anchor="start">ESP32 -&gt; laptop Wi-Fi IP :8883   (TCP/TLS 8883 mTLS)</text>
+<polyline points="640,760 640,830" fill="none" stroke="#6D28D9" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#arr-6D28D9)"/>
+<rect x="665" y="775" width="526.08" height="28.225" rx="7" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.2"/>
+<text x="671" y="793.8" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#6D28D9" font-weight="bold" text-anchor="start">laptop :8883 forwarded by VMware NAT -&gt; VM ens37 192.168.24.131:8883</text>
+<polyline points="640,1120 640,1190" fill="none" stroke="#15803D" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#arr-15803D)"/>
+<rect x="665" y="1135" width="510.96000000000004" height="28.225" rx="7" fill="#FFFFFF" stroke="#15803D" stroke-width="1.2"/>
+<text x="671" y="1153.8" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#15803D" font-weight="bold" text-anchor="start">arrives at Mosquitto listener 8883 inside VM (TLS terminates here)</text>
+<polyline points="640,1510 640,1580" fill="none" stroke="#0F766E" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#arr-0F766E)"/>
+<rect x="665" y="1525" width="616.8000000000001" height="28.225" rx="7" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.2"/>
+<text x="671" y="1543.8" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#0F766E" font-weight="bold" text-anchor="start">bridge (VM) -&gt; nginx 192.168.50.1:8443 over VMnet1  (HTTPS mTLS, origin Cbridge)</text>
+<polyline points="640,1820 640,1890" fill="none" stroke="#334155" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="9,7" marker-end="url(#arr-334155)"/>
+<rect x="665" y="1835" width="836.0400000000001" height="28.225" rx="7" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="671" y="1853.8" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#334155" font-weight="bold" text-anchor="start">Windows internal services bind 127.0.0.1 (nginx proxies to Mobius; Node-RED connects to Mosquitto via VMnet1)</text>
+<text x="40" y="2165.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#475569" font-weight="normal" text-anchor="start">Each band is a separate network / interface. A packet from ESP32 only crosses these hops: Wi-Fi -&gt; laptop:8883 -&gt; VMware NAT -&gt; VM ens37:8883 -&gt; (inside VM) bridge -&gt; VMnet1 -&gt; nginx 192.168.50.1:8443 -&gt; Mobius 127.0.0.1:7579.</text>
+</svg>

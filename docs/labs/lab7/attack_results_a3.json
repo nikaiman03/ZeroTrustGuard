@@ -1,0 +1,12 @@
+[
+  {
+    "id": "A3",
+    "attack": "Telemetry flood from compromised node (20 msg/s for 2 min)",
+    "expected": "rate anomaly (z-score)",
+    "start": "2026-12-16T14:17:19Z",
+    "alert": "2026-12-16T14:17:22.072Z",
+    "ttd_s": 3.0,
+    "detail": "rate=25 mean=0.36 z=39.7",
+    "rule": "rate-anomaly"
+  }
+]

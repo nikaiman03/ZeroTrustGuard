@@ -1,0 +1,13 @@
+[Unit]
+Description=MQTT to oneM2M bridge
+After=network-online.target mosquitto.service
+[Service]
+User=bridge
+WorkingDirectory=/opt/bridge
+ExecStart=/opt/bridge/venv/bin/python /opt/bridge/bridge.py
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+[Install]
+WantedBy=multi-user.target

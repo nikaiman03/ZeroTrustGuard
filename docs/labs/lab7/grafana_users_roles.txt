@@ -1,0 +1,3 @@
+auditor    role=Viewer   email=auditor@grp3.local
+operator   role=Viewer   email=operator@grp3.local
+secadmin   role=Admin    email=admin@localhost

@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1710" viewBox="0 0 2400 1710">
+<defs><marker id="arr-0F766E" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#0F766E"/></marker>
+<marker id="arr-1D4ED8" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#1D4ED8"/></marker>
+<marker id="arr-15803D" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+<marker id="arr-6D28D9" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#6D28D9"/></marker>
+<marker id="arr-B45309" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker>
+<marker id="arr-B91C1C" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<marker id="arr-334155" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<rect width="2400" height="1710" fill="#FFFFFF"/>
+<text x="44" y="58.0" font-family="Segoe UI, Arial, sans-serif" font-size="34" fill="#0F172A" font-weight="bold" text-anchor="start">Diagram 6 - PKI / CA / trust store map: where every certificate, key and CRL lives</text>
+<text x="44" y="92.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#475569" font-weight="normal" text-anchor="start">Left: CA issues certs/CRL. Bottom: exact verification responsibility of each participant.</text>
+<rect x="760" y="120" width="880" height="190" rx="16" fill="#FEF2F2" stroke="#B91C1C" stroke-width="3"/>
+<text x="800" y="162.0" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#B91C1C" font-weight="bold" text-anchor="start">OFFLINE CA - grp3-IoT-CA</text>
+<text x="800" y="198.0" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start">C:\Users\nikni\pki\ca.crt  +  ca.key  (EC P-256, 365 days)</text>
+<text x="800" y="230.0" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#B91C1C" font-weight="bold" text-anchor="start">ca.key is the ROOT OF TRUST: never copied to VM / ESP32 / nginx</text>
+<text x="800" y="262.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#475569" font-weight="normal" text-anchor="start">ca.cnf · index.txt (cert database) · ca.srl (serial) · crl.pem</text>
+<rect x="60" y="400" width="720" height="300" rx="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<text x="80" y="434.0" font-family="Segoe UI, Arial, sans-serif" font-size="21" fill="#0F766E" font-weight="bold" text-anchor="start">SERVER CERTIFICATES</text>
+<text x="80" y="468.0" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start">server.crt / server.key  -&gt;  gw.grp3.lab</text>
+<text x="80" y="492.1" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start">   installed: Ubuntu VM /etc/mosquitto/certs/</text>
+<text x="80" y="516.3" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start">   SAN: DNS:gw.grp3.lab + IP 192.168.50.10</text>
+<text x="80" y="540.4" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start">        + current/old laptop hotspot IPs</text>
+<text x="80" y="564.6" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start">mobius.crt / mobius.key  -&gt;  mobius.grp3.lab</text>
+<text x="80" y="588.7" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start">   installed: C:\IoT\nginx\conf\pki\</text>
+<text x="80" y="612.8" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start">   used by nginx :8443 for HTTPS server identity</text>
+<rect x="840" y="400" width="720" height="300" rx="12" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>
+<text x="860" y="434.0" font-family="Segoe UI, Arial, sans-serif" font-size="21" fill="#1D4ED8" font-weight="bold" text-anchor="start">CLIENT / DEVICE CERTIFICATES</text>
+<text x="860" y="468.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">sensor01.crt + sensor01.key  -&gt; embedded in ESP32 certs.h</text>
+<text x="860" y="490.7" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">   (CA + client cert + private key compiled into firmware)</text>
+<text x="860" y="513.4" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">bridge.crt + bridge.key        -&gt; /opt/bridge/ (mTLS to nginx)</text>
+<text x="860" y="536.2" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">logshipper.crt + logshipper.key-&gt; /opt/logshipper/</text>
+<text x="860" y="558.9" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">dashboard.crt + dashboard.key  -&gt; Node-RED MQTT client / tools</text>
+<text x="860" y="581.6" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">admin.crt + admin.key          -&gt; oneM2M admin operations (CAdmin)</text>
+<text x="860" y="604.3" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">sensor02.crt   -&gt; REVOKED (listed in CRL)</text>
+<text x="860" y="627.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">sensor02b.crt  -&gt; replacement identity in C:\Users\nikni\pki</text>
+<rect x="1620" y="400" width="720" height="300" rx="12" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+<text x="1640" y="434.0" font-family="Segoe UI, Arial, sans-serif" font-size="21" fill="#6D28D9" font-weight="bold" text-anchor="start">CRL - CERTIFICATE REVOCATION LIST</text>
+<text x="1640" y="468.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">Generated by CA: openssl ca -config ca.cnf -gencrl -out crl.pem</text>
+<text x="1640" y="490.7" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">Deployed to:</text>
+<text x="1640" y="513.4" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  Ubuntu VM  /etc/mosquitto/certs/crl.pem</text>
+<text x="1640" y="536.2" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  Windows    C:\IoT\nginx\conf\pki\crl.pem</text>
+<text x="1640" y="558.9" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start"></text>
+<text x="1640" y="581.6" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">Checked on every new TLS handshake:</text>
+<text x="1640" y="604.3" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  Mosquitto (crlfile) · nginx (ssl_crl)</text>
+<text x="1640" y="627.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">If cert serial is in CRL -&gt; handshake rejected:</text>
+<text x="1640" y="649.8" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  MQTT rc 7 / connection lost · nginx HTTP 400</text>
+<polyline points="1200,310 420,400" fill="none" stroke="#B91C1C" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#arr-B91C1C)"/>
+<polyline points="1200,310 1200,400" fill="none" stroke="#B91C1C" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#arr-B91C1C)"/>
+<polyline points="1200,310 1980,400" fill="none" stroke="#B91C1C" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#arr-B91C1C)"/>
+<rect x="430" y="340" width="238.8" height="28.225" rx="7" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.2"/>
+<text x="436" y="358.8" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#B91C1C" font-weight="bold" text-anchor="start">CA signs / issues certificates</text>
+<rect x="1670" y="340" width="193.44000000000003" height="28.225" rx="7" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.2"/>
+<text x="1676" y="358.8" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#B91C1C" font-weight="bold" text-anchor="start">CA generates &amp; signs CRL</text>
+<rect x="40" y="750" width="2320" height="420" rx="18" fill="#F8FAFC" stroke="#64748B" stroke-width="2.4"/>
+<text x="62" y="786.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#64748B" font-weight="bold" text-anchor="start">WHERE EACH PROGRAM FINDS ITS CA / CERT / KEY (configured paths — not searched automatically)</text>
+<rect x="70" y="820" width="535" height="300" rx="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<text x="90" y="854.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#0F766E" font-weight="bold" text-anchor="start">ESP32 firmware (certs.h)</text>
+<text x="90" y="888.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="normal" text-anchor="start">CA_CERT -&gt; tlsClient.setCACert(CA_CERT)</text>
+<text x="90" y="910.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="normal" text-anchor="start">CLIENT_CERT -&gt; setCertificate(sensor01.crt)</text>
+<text x="90" y="932.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="normal" text-anchor="start">CLIENT_KEY -&gt; setPrivateKey(sensor01.key)</text>
+<text x="90" y="954.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="normal" text-anchor="start">Private key remains inside ESP32 flash.</text>
+<text x="90" y="976.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="normal" text-anchor="start">NTP time needed to validate certificate dates.</text>
+<rect x="635" y="820" width="535" height="300" rx="12" fill="#FFFFFF" stroke="#15803D" stroke-width="2.2"/>
+<text x="655" y="854.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#15803D" font-weight="bold" text-anchor="start">Ubuntu VM</text>
+<text x="655" y="888.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="normal" text-anchor="start">Mosquitto: /etc/mosquitto/certs/{ca.crt,server.crt,</text>
+<text x="655" y="910.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="normal" text-anchor="start">  server.key,crl.pem} via lab3-secure.conf</text>
+<text x="655" y="932.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="normal" text-anchor="start">bridge: /opt/bridge/{ca.crt,bridge.crt,bridge.key}</text>
+<text x="655" y="954.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="normal" text-anchor="start">logshipper: /opt/logshipper/{ca.crt,</text>
+<text x="655" y="976.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="normal" text-anchor="start">  logshipper.crt,logshipper.key}</text>
+<text x="655" y="998.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="normal" text-anchor="start">crl.pem at /etc/mosquitto/certs/crl.pem</text>
+<rect x="1200" y="820" width="540" height="300" rx="12" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>
+<text x="1220" y="854.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#1D4ED8" font-weight="bold" text-anchor="start">Windows host (nginx + tools)</text>
+<text x="1220" y="888.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="normal" text-anchor="start">nginx pki: C:\IoT\nginx\conf\pki\</text>
+<text x="1220" y="910.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="normal" text-anchor="start">  ca.crt · mobius.crt · mobius.key · crl.pem</text>
+<text x="1220" y="932.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="normal" text-anchor="start">Node-RED MQTT: C:/Users/nikni/pki/</text>
+<text x="1220" y="954.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="normal" text-anchor="start">  ca.crt · dashboard.crt · dashboard.key</text>
+<text x="1220" y="976.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="normal" text-anchor="start">CLI tests: C:\Users\nikni\pki\ca.crt</text>
+<text x="1220" y="998.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="normal" text-anchor="start">MySQL clients: TLS to 127.0.0.1:3306</text>
+<rect x="1770" y="820" width="560" height="300" rx="12" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.2"/>
+<text x="1790" y="854.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#B91C1C" font-weight="bold" text-anchor="start">CA / issuance workspace (laptop)</text>
+<text x="1790" y="888.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="normal" text-anchor="start">C:\Users\nikni\pki\</text>
+<text x="1790" y="910.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="normal" text-anchor="start">  ca.crt (public) · ca.key (PRIVATE, offline)</text>
+<text x="1790" y="932.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="normal" text-anchor="start">  ca.cnf · index.txt · ca.srl · crl.pem</text>
+<text x="1790" y="954.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="normal" text-anchor="start">  server.csr · server.ext · server.crt</text>
+<text x="1790" y="976.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="normal" text-anchor="start">  sensor01/02/02b, bridge, dashboard, admin,</text>
+<text x="1790" y="998.0" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="normal" text-anchor="start">  logshipper, mobius, gw.grp3.lab</text>
+<text x="1790" y="1020.1" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A" font-weight="normal" text-anchor="start">Used only with OpenSSL to issue/renew/revoke.</text>
+<rect x="40" y="1220" width="2320" height="440" rx="18" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2.4"/>
+<text x="62" y="1256.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#3B82F6" font-weight="bold" text-anchor="start">WHO VERIFIES WHOM (what each side checks in a TLS handshake)</text>
+<rect x="70" y="1290" width="520" height="150" rx="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<text x="90" y="1324.0" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F766E" font-weight="bold" text-anchor="start">ESP32 verifies Mosquitto (server)</text>
+<text x="90" y="1358.0" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" fill="#0F172A" font-weight="normal" text-anchor="start">Uses CA_CERT to verify signature on server.crt.</text>
+<text x="90" y="1376.7" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" fill="#0F172A" font-weight="normal" text-anchor="start">Checks validity dates against NTP time.</text>
+<text x="90" y="1395.5" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" fill="#0F172A" font-weight="normal" text-anchor="start">Checks SAN contains the IP it connected to.</text>
+<text x="90" y="1414.2" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" fill="#0F172A" font-weight="normal" text-anchor="start">Failure: TLS abort -&gt; [MQTT] FAILED rc=-2.</text>
+<rect x="620" y="1290" width="520" height="150" rx="12" fill="#FFFFFF" stroke="#15803D" stroke-width="2.2"/>
+<text x="640" y="1324.0" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#15803D" font-weight="bold" text-anchor="start">Mosquitto verifies ESP32 (client)</text>
+<text x="640" y="1358.0" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" fill="#0F172A" font-weight="normal" text-anchor="start">Requires client certificate (require_certificate true).</text>
+<text x="640" y="1376.7" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" fill="#0F172A" font-weight="normal" text-anchor="start">Verifies sensor01.crt against ca.crt.</text>
+<text x="640" y="1395.5" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" fill="#0F172A" font-weight="normal" text-anchor="start">Checks expiry + CRL. Extracts CN=sensor01 -&gt; username.</text>
+<text x="640" y="1414.2" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" fill="#0F172A" font-weight="normal" text-anchor="start">Then ACL: write campus/sensor01/telemetry only.</text>
+<rect x="1170" y="1290" width="520" height="150" rx="12" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>
+<text x="1190" y="1324.0" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#1D4ED8" font-weight="bold" text-anchor="start">nginx verifies bridge (client)</text>
+<text x="1190" y="1358.0" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" fill="#0F172A" font-weight="normal" text-anchor="start">ssl_verify_client on -&gt; requires client certificate.</text>
+<text x="1190" y="1376.7" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" fill="#0F172A" font-weight="normal" text-anchor="start">Whitelist CN (bridge/dashboard/admin).</text>
+<text x="1190" y="1395.5" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" fill="#0F172A" font-weight="normal" text-anchor="start">Origin binding: bridge -&gt; Cbridge, etc.</text>
+<text x="1190" y="1414.2" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" fill="#0F172A" font-weight="normal" text-anchor="start">CRL check -&gt; reject revoked cert (HTTP 400).</text>
+<rect x="1720" y="1290" width="600" height="150" rx="12" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+<text x="1740" y="1324.0" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#6D28D9" font-weight="bold" text-anchor="start">bridge verifies nginx (server)</text>
+<text x="1740" y="1358.0" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" fill="#0F172A" font-weight="normal" text-anchor="start">Uses /opt/bridge/ca.crt to verify mobius.crt</text>
+<text x="1740" y="1376.7" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" fill="#0F172A" font-weight="normal" text-anchor="start">for hostname mobius.grp3.lab (DNS SAN).</text>
+<text x="1740" y="1395.5" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" fill="#0F172A" font-weight="normal" text-anchor="start">Verifies chain + validity before sending</text>
+<text x="1740" y="1414.2" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" fill="#0F172A" font-weight="normal" text-anchor="start">oneM2M POST (with bridge client cert).</text>
+<rect x="70" y="1470" width="520" height="150" rx="12" fill="#FFFFFF" stroke="#B45309" stroke-width="2.2"/>
+<text x="90" y="1504.0" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#B45309" font-weight="bold" text-anchor="start">Node-RED verifies Mosquitto</text>
+<text x="90" y="1538.0" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" fill="#0F172A" font-weight="normal" text-anchor="start">MQTT client TLS config: ca.crt + dashboard.crt/.key</text>
+<text x="90" y="1556.7" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" fill="#0F172A" font-weight="normal" text-anchor="start">for gw.grp3.lab:8883 (hostname matches SAN).</text>
+<text x="90" y="1575.5" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" fill="#0F172A" font-weight="normal" text-anchor="start">Subscribes campus/+/telemetry and secmon/+/events.</text>
+<rect x="620" y="1470" width="520" height="150" rx="12" fill="#FFFFFF" stroke="#334155" stroke-width="2.2"/>
+<text x="640" y="1504.0" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#334155" font-weight="bold" text-anchor="start">Node-RED / other clients read nginx log</text>
+<text x="640" y="1538.0" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" fill="#0F172A" font-weight="normal" text-anchor="start">No TLS; local JSON file tailed by Node-RED.</text>
+<text x="640" y="1556.7" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" fill="#0F172A" font-weight="normal" text-anchor="start">Fields: ts, src, cn, origin, method, uri, status, rsc.</text>
+<text x="640" y="1575.5" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" fill="#0F172A" font-weight="normal" text-anchor="start">Used to classify cse_origin_mismatch / cse_denied.</text>
+<rect x="1170" y="1470" width="520" height="150" rx="12" fill="#FFFFFF" stroke="#334155" stroke-width="2.2"/>
+<text x="1190" y="1504.0" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#334155" font-weight="bold" text-anchor="start">Custom dashboard reads databases</text>
+<text x="1190" y="1538.0" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" fill="#0F172A" font-weight="normal" text-anchor="start">MySQL: TCP 127.0.0.1:3306 with TLS option.</text>
+<text x="1190" y="1556.7" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" fill="#0F172A" font-weight="normal" text-anchor="start">InfluxDB: HTTP token (INFLUX_TOKEN).</text>
+<text x="1190" y="1575.5" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" fill="#0F172A" font-weight="normal" text-anchor="start">No certificate trust store needed for this internal hop; local bind 127.0.0.1 only.</text>
+<rect x="1720" y="1470" width="600" height="150" rx="12" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.2"/>
+<text x="1740" y="1504.0" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#B91C1C" font-weight="bold" text-anchor="start">CA key management</text>
+<text x="1740" y="1538.0" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" fill="#0F172A" font-weight="normal" text-anchor="start">ca.key stays offline on laptop.</text>
+<text x="1740" y="1556.7" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" fill="#0F172A" font-weight="normal" text-anchor="start">Signing / revoking is manual (OpenSSL) only.</text>
+<text x="1740" y="1575.5" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" fill="#0F172A" font-weight="normal" text-anchor="start">Backup offline; never copy to VM/ESP32/nginx.</text>
+</svg>

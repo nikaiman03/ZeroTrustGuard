@@ -1,0 +1,10 @@
+[ ca ]
+default_ca = grp3_ca
+[ grp3_ca ]
+dir = C:/Users/nikni/pki
+database = $dir/index.txt
+crlnumber = $dir/crlnumber
+certificate = $dir/ca.crt
+private_key = $dir/ca.key
+default_md = sha256
+default_crl_days = 30

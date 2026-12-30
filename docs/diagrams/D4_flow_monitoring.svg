@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1660" viewBox="0 0 2400 1660">
+<defs><marker id="arr-0F766E" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#0F766E"/></marker>
+<marker id="arr-1D4ED8" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#1D4ED8"/></marker>
+<marker id="arr-15803D" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+<marker id="arr-6D28D9" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#6D28D9"/></marker>
+<marker id="arr-B45309" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker>
+<marker id="arr-B91C1C" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<marker id="arr-334155" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<rect width="2400" height="1660" fill="#FFFFFF"/>
+<text x="44" y="58.0" font-family="Segoe UI, Arial, sans-serif" font-size="34" fill="#0F172A" font-weight="bold" text-anchor="start">Diagram 4 - Monitoring pipeline: Mobius notify, Node-RED rules, InfluxDB, Grafana &amp; dashboard</text>
+<text x="44" y="92.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#475569" font-weight="normal" text-anchor="start">This is the second half of the flow (steps 10-14) plus the independent logshipper side channel.</text>
+<rect x="40" y="120" width="720" height="430" rx="12" fill="#FFFFFF" stroke="#B45309" stroke-width="2.2"/>
+<text x="60" y="154.0" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#B45309" font-weight="bold" text-anchor="start">10 · Mobius notification -&gt; Node-RED</text>
+<text x="60" y="188.0" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start">When a CIN is created or an ACP is changed,</text>
+<text x="60" y="212.1" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start">subscription sub-acp / sub-readings makes Mobius do:</text>
+<text x="60" y="236.3" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start">  POST http://127.0.0.1:1880/onem2m/notify</text>
+<text x="60" y="260.4" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start">Body = JSON notification (resource, event, timestamps)</text>
+<text x="60" y="284.6" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start"></text>
+<text x="60" y="308.7" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start">Node-RED Flow 3 (Mobius notify):</text>
+<text x="60" y="332.8" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start">  http in /onem2m/notify -&gt; acp-watch function</text>
+<text x="60" y="357.0" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start">  if ACP net change != 0 -&gt; alert acp-changed</text>
+<text x="60" y="381.1" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start">  severity critical · 3 s per-key cooldown</text>
+<text x="60" y="405.3" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start">  written to InfluxDB measurement alerts</text>
+<text x="60" y="429.4" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0F172A" font-weight="normal" text-anchor="start">  (TTD measured 0.1 s in drill A5)</text>
+<rect x="830" y="120" width="760" height="430" rx="12" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>
+<text x="850" y="154.0" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#1D4ED8" font-weight="bold" text-anchor="start">11 · Node-RED telemetry flow (Flow 4)</text>
+<text x="850" y="188.0" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#0F172A" font-weight="normal" text-anchor="start">MQTT in node subscribes campus/+/telemetry</text>
+<text x="850" y="211.4" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#0F172A" font-weight="normal" text-anchor="start">(uses dashboard cert over TLS 8883)</text>
+<text x="850" y="234.9" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#0F172A" font-weight="normal" text-anchor="start"></text>
+<text x="850" y="258.3" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#0F172A" font-weight="normal" text-anchor="start">For every message:</text>
+<text x="850" y="281.7" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#0F172A" font-weight="normal" text-anchor="start">  count node -&gt; rate per minute</text>
+<text x="850" y="305.1" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#0F172A" font-weight="normal" text-anchor="start">  zscore (Welford) -&gt; baseline mean/sd; if z&gt;3</text>
+<text x="850" y="328.6" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#0F172A" font-weight="normal" text-anchor="start">      alert rate-anomaly (high)</text>
+<text x="850" y="352.0" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#0F172A" font-weight="normal" text-anchor="start">  implausible-value -&gt; temp &lt; -10 or &gt; 60 C (high)</text>
+<text x="850" y="375.4" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#0F172A" font-weight="normal" text-anchor="start">  physical-tamper -&gt; tamper=true, 60 s debounce (high)</text>
+<text x="850" y="398.9" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#0F172A" font-weight="normal" text-anchor="start">  fields saved: temp_c, humidity, distance_cm,</text>
+<text x="850" y="422.3" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#0F172A" font-weight="normal" text-anchor="start">                ir, tamper, state (tag device)</text>
+<text x="850" y="445.7" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#0F172A" font-weight="normal" text-anchor="start"></text>
+<text x="850" y="469.2" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#0F172A" font-weight="normal" text-anchor="start">Welford updates state in Node-RED context;</text>
+<text x="850" y="492.6" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#0F172A" font-weight="normal" text-anchor="start">baseline needs first 5 samples.</text>
+<rect x="1660" y="120" width="700" height="430" rx="12" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+<text x="1680" y="154.0" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#6D28D9" font-weight="bold" text-anchor="start">12 · InfluxDB 2.7.11 (:8086)</text>
+<text x="1680" y="188.0" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#0F172A" font-weight="normal" text-anchor="start">Org grp3 · bucket security · retention 30 days</text>
+<text x="1680" y="211.4" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#0F172A" font-weight="normal" text-anchor="start">Node-RED writes via HTTP API with INFLUX_TOKEN</text>
+<text x="1680" y="234.9" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#0F172A" font-weight="normal" text-anchor="start">(flow shared node to-influx / alert-out).</text>
+<text x="1680" y="258.3" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#0F172A" font-weight="normal" text-anchor="start"></text>
+<text x="1680" y="281.7" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#0F172A" font-weight="normal" text-anchor="start">Measurements:</text>
+<text x="1680" y="305.1" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#0F172A" font-weight="normal" text-anchor="start">  telemetry : tags device · fields temp_c, humidity,</text>
+<text x="1680" y="328.6" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#0F172A" font-weight="normal" text-anchor="start">              distance_cm, ir, tamper, state</text>
+<text x="1680" y="352.0" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#0F172A" font-weight="normal" text-anchor="start">  rates     : tag device · field rate</text>
+<text x="1680" y="375.4" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#0F172A" font-weight="normal" text-anchor="start">  alerts    : tags rule, severity, source · field detail/count</text>
+<text x="1680" y="398.9" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#0F172A" font-weight="normal" text-anchor="start">  secvevents: tags type, source, identity · field count/detail</text>
+<text x="1680" y="422.3" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#0F172A" font-weight="normal" text-anchor="start"></text>
+<text x="1680" y="445.7" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#0F172A" font-weight="normal" text-anchor="start">Time-series =&gt; easy graphs over time</text>
+<text x="1680" y="469.2" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#0F172A" font-weight="normal" text-anchor="start">(compare 22:17 spike vs normal baseline).</text>
+<rect x="40" y="600" width="2320" height="330" rx="12" fill="#FFFFFF" stroke="#334155" stroke-width="2.2"/>
+<text x="60" y="634.0" font-family="Segoe UI, Arial, sans-serif" font-size="21" fill="#334155" font-weight="bold" text-anchor="start">SIDE CHANNEL (runs in parallel): gateway logs &amp; nginx log -&gt; events -&gt; alerts</text>
+<text x="60" y="668.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">SOURCE 1 — Ubuntu VM logs: /var/log/mosquitto/mosquitto.log + journalctl (sshd, ufw, fail2ban)</text>
+<text x="60" y="690.7" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">   -&gt; logshipper.service (user logshipper, cert logshipper.crt/key) reads new lines</text>
+<text x="60" y="713.4" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">   -&gt; publishes JSON event to MQTT/TLS 8883 topic secmon/&lt;host&gt;/events</text>
+<text x="60" y="736.2" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">   -&gt; Node-RED Flow 1: mqtt in secmon/+/events -&gt; normalise-gw -&gt; InfluxDB secvevents</text>
+<text x="60" y="758.9" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">   -&gt; rule auth-bruteforce: 5 events within 60 s window -&gt; alert auth-bruteforce (high)</text>
+<text x="60" y="781.6" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start"></text>
+<text x="60" y="804.3" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">SOURCE 2 — Windows file: C:\IoT\nginx\logs\onem2m.json (one JSON line per oneM2M request)</text>
+<text x="60" y="827.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">   fields: ts, src, cn, origin, method, uri, status, rsc</text>
+<text x="60" y="849.8" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">   -&gt; Node-RED tail node reads file -&gt; classify-cse -&gt; cse_origin_mismatch / cse_denied / cse_acp_change</text>
+<text x="60" y="872.5" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">   -&gt; InfluxDB secvevents -&gt; alerts + Grafana + custom dashboard</text>
+<rect x="40" y="1000" width="720" height="430" rx="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<text x="60" y="1034.0" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#0F766E" font-weight="bold" text-anchor="start">13 · Grafana 11.2.0 (:3000)</text>
+<text x="60" y="1068.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">Datasource: InfluxDB bucket security</text>
+<text x="60" y="1090.7" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">Dashboard uid grp3-security</text>
+<text x="60" y="1113.4" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">'grp3 IoT Security Centre' · 9 panels:</text>
+<text x="60" y="1136.2" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  1 Authentication failures per minute by type</text>
+<text x="60" y="1158.9" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  2 Access denials by identity</text>
+<text x="60" y="1181.6" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  3 Recent alerts (last 24 h)</text>
+<text x="60" y="1204.3" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  4 Live telemetry - temperature</text>
+<text x="60" y="1227.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  5 Presence / distance</text>
+<text x="60" y="1249.8" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  6 Message rate per device</text>
+<text x="60" y="1272.5" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  7 Device inventory (last seen)</text>
+<text x="60" y="1295.2" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  8 Certificate expiry &amp; inventory</text>
+<text x="60" y="1317.9" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  9 Security event feed (ALLOW / DENY)</text>
+<text x="60" y="1340.6" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">RBAC: secadmin Admin; operator, auditor Viewer</text>
+<text x="60" y="1363.4" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">(Viewer edit -&gt; HTTP 403) · allow_sign_up=false</text>
+<rect x="830" y="1000" width="760" height="430" rx="12" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>
+<text x="850" y="1034.0" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#1D4ED8" font-weight="bold" text-anchor="start">14 · Custom Dashboard (:8090) + Workbench</text>
+<text x="850" y="1068.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">Node.js + Express server on 127.0.0.1:8090</text>
+<text x="850" y="1090.7" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">Every 1 second calls /api/overview:</text>
+<text x="850" y="1113.4" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  • MySQL v_sensor_latest / v_sensor_telemetry</text>
+<text x="850" y="1136.2" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">      (sensor values, state, tamper, ir_status)</text>
+<text x="850" y="1158.9" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  • InfluxDB alerts + secvevents (Flux queries)</text>
+<text x="850" y="1181.6" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  • tail of C:\IoT\nginx\logs\onem2m.json</text>
+<text x="850" y="1204.3" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  • TCP probes: MySQL 3306, Mobius 7579,</text>
+<text x="850" y="1227.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">    nginx 8443, Node-RED 1880, Influx 8086,</text>
+<text x="850" y="1249.8" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">    Grafana 3000, vmnat 8883, dashboard 8090</text>
+<text x="850" y="1272.5" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">Shows banner: SYSTEM SECURE / WARNING /</text>
+<text x="850" y="1295.2" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">TAMPER-ROGUE / NO FRESH TELEMETRY</text>
+<text x="850" y="1317.9" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start"></text>
+<text x="850" y="1340.6" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">MySQL Workbench: connect 127.0.0.1:3306,</text>
+<text x="850" y="1363.4" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">schema mobiusdb, run SELECT on views.</text>
+<rect x="1660" y="1000" width="700" height="430" rx="12" fill="#FFFFFF" stroke="#15803D" stroke-width="2.2"/>
+<text x="1680" y="1034.0" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#15803D" font-weight="bold" text-anchor="start">Data journey summary (put in your head)</text>
+<text x="1680" y="1068.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">Device side:</text>
+<text x="1680" y="1090.7" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  ESP32 -&gt; Wi-Fi -&gt; laptop:8883 -&gt; NAT -&gt; VM Mosquitto</text>
+<text x="1680" y="1113.4" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  Mosquitto (mTLS + ACL + CRL) -&gt; bridge -&gt; nginx (8443)</text>
+<text x="1680" y="1136.2" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  nginx (mTLS + origin + CRL) -&gt; Mobius (ACP) -&gt; MySQL</text>
+<text x="1680" y="1158.9" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start"></text>
+<text x="1680" y="1181.6" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">Monitoring side:</text>
+<text x="1680" y="1204.3" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  Mosquitto telemetry -&gt; Node-RED (rules) -&gt; InfluxDB</text>
+<text x="1680" y="1227.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  Mobius notify -&gt; Node-RED (acp-changed)</text>
+<text x="1680" y="1249.8" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  VM logs -&gt; logshipper -&gt; MQTT secmon -&gt; Node-RED</text>
+<text x="1680" y="1272.5" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  nginx log file -&gt; Node-RED tail -&gt; events</text>
+<text x="1680" y="1295.2" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  InfluxDB -&gt; Grafana + custom dashboard</text>
+<text x="1680" y="1317.9" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  MySQL -&gt; dashboard + Workbench</text>
+<text x="1680" y="1340.6" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start"></text>
+<text x="1680" y="1363.4" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">Every arrow above has its own auth check:</text>
+<text x="1680" y="1386.1" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#0F172A" font-weight="normal" text-anchor="start">  cert / ACL / ACP / origin / token / login.</text>
+<polyline points="760,300 830,300" fill="none" stroke="#B45309" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#arr-B45309)"/>
+<rect x="764" y="250" width="84.80000000000001" height="27.55" rx="7" fill="#FFFFFF" stroke="#B45309" stroke-width="1.2"/>
+<text x="770" y="268.4" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#B45309" font-weight="bold" text-anchor="start">http :1880</text>
+<polyline points="1590,300 1660,300" fill="none" stroke="#6D28D9" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#arr-6D28D9)"/>
+<rect x="1596" y="250" width="55.68000000000001" height="27.55" rx="7" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.2"/>
+<text x="1602" y="268.4" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#6D28D9" font-weight="bold" text-anchor="start">writes</text>
+<polyline points="760,1150 830,1150" fill="none" stroke="#0F766E" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#arr-0F766E)"/>
+<rect x="764" y="1100" width="48.400000000000006" height="27.55" rx="7" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.2"/>
+<text x="770" y="1118.3" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#0F766E" font-weight="bold" text-anchor="start">reads</text>
+<text x="40" y="1500.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#475569" font-weight="normal" text-anchor="start">Flow continues to dashboards: Grafana reads InfluxDB only; custom dashboard combines MySQL + InfluxDB + nginx log + service probes; add-on: MySQL Workbench for SQL queries.</text>
+</svg>

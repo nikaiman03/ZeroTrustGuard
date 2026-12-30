@@ -1,0 +1,41 @@
+# Lab 7 Part A reference deployment (docker compose up -d)
+# NOTE: in this project the stack runs as native Windows services (Docker Desktop / WSL
+# was not available on the lab laptop). This compose file is kept as the portable
+# reference deployment; secrets are read from .env (never committed).
+services:
+  influxdb:
+    image: influxdb:2.7
+    restart: unless-stopped
+    ports: ["127.0.0.1:8086:8086"]          # not exposed to the network
+    volumes: ["influx-data:/var/lib/influxdb2"]
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: secadmin
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${INFLUX_PASSWORD}
+      DOCKER_INFLUXDB_INIT_ORG: grp3
+      DOCKER_INFLUXDB_INIT_BUCKET: security
+      DOCKER_INFLUXDB_INIT_RETENTION: 30d
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUX_TOKEN}
+
+  nodered:
+    image: nodered/node-red:4.0
+    restart: unless-stopped
+    ports: ["1880:1880"]
+    volumes:
+      - nodered-data:/data
+      - ./pki:/pki:ro            # ca.crt, dashboard.crt, dashboard.key
+      - /var/log/nginx/logs:/logs/nginx:ro
+    extra_hosts: ["gw.grp3.lab:192.168.50.10"]
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    restart: unless-stopped
+    ports: ["3000:3000"]
+    volumes: ["grafana-data:/var/lib/grafana"]
+    environment:
+      GF_SECURITY_ADMIN_USER: secadmin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD}
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+
+volumes: { influx-data: {}, nodered-data: {}, grafana-data: {} }

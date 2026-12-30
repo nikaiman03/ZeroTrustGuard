@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1800" viewBox="0 0 2400 1800">
+<defs><marker id="arr-0F766E" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#0F766E"/></marker>
+<marker id="arr-1D4ED8" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#1D4ED8"/></marker>
+<marker id="arr-15803D" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+<marker id="arr-6D28D9" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#6D28D9"/></marker>
+<marker id="arr-B45309" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker>
+<marker id="arr-B91C1C" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<marker id="arr-334155" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<rect width="2400" height="1800" fill="#FFFFFF"/>
+<text x="44" y="58.0" font-family="Segoe UI, Arial, sans-serif" font-size="34" fill="#0F172A" font-weight="bold" text-anchor="start">Diagram 8 - Monitoring alerts, incident response and certificate revocation drill</text>
+<text x="44" y="92.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#475569" font-weight="normal" text-anchor="start">Part A-C: how events become alerts and dashboards. Part D: exact steps to revoke a compromised device and recover.</text>
+<rect x="40" y="120" width="2320" height="300" rx="18" fill="#FFF7ED" stroke="#EA580C" stroke-width="2.4"/>
+<text x="62" y="156.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#EA580C" font-weight="bold" text-anchor="start">PART A · EVENT SOURCES -&gt; NODE-RED RULES -&gt; INFLUXDB -&gt; DASHBOARDS</text>
+<rect x="70" y="165" width="545" height="220" rx="12" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+<text x="90" y="199.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#6D28D9" font-weight="bold" text-anchor="start">Mosquitto log + SSH/UFW journals</text>
+<text x="90" y="233.0" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">mqtt_tls_fail, mqtt_acl_deny, mqtt_connect,</text>
+<text x="90" y="254.3" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">ssh_fail, ssh_invalid_user, ssh_login,</text>
+<text x="90" y="275.6" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">fw_block, f2b_ban</text>
+<rect x="645" y="165" width="545" height="220" rx="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<text x="665" y="199.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#0F766E" font-weight="bold" text-anchor="start">nginx onem2m.json (Windows file)</text>
+<text x="665" y="233.0" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">C:\IoT\nginx\logs\onem2m.json</text>
+<text x="665" y="254.3" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">cse_origin_mismatch, cse_denied (4103),</text>
+<text x="665" y="275.6" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">cse_delete, cse_acp_change</text>
+<rect x="1220" y="165" width="545" height="220" rx="12" fill="#FFFFFF" stroke="#B45309" stroke-width="2.2"/>
+<text x="1240" y="199.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#B45309" font-weight="bold" text-anchor="start">Mobius notification (HTTP :1880)</text>
+<text x="1240" y="233.0" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">POST /onem2m/notify from subscriptions</text>
+<text x="1240" y="254.3" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">acp-watch detects ACP net change</text>
+<text x="1240" y="275.6" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">-&gt; alert acp-changed (critical)</text>
+<rect x="1795" y="165" width="545" height="220" rx="12" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>
+<text x="1815" y="199.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#1D4ED8" font-weight="bold" text-anchor="start">ESP32 telemetry (MQTT)</text>
+<text x="1815" y="233.0" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">campus/+/telemetry JSON every 1 s</text>
+<text x="1815" y="254.3" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">rate/min -&gt; Welford zscore; implausible temp;</text>
+<text x="1815" y="275.6" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">physical-tamper (60 s debounce)</text>
+<rect x="40" y="450" width="2320" height="300" rx="18" fill="#FAF5FF" stroke="#7C3AED" stroke-width="2.4"/>
+<text x="62" y="486.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#7C3AED" font-weight="bold" text-anchor="start">PART B · NODE-RED 5.0.10 :1880 — RULES</text>
+<rect x="70" y="495" width="545" height="235" rx="12" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+<text x="90" y="529.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#6D28D9" font-weight="bold" text-anchor="start">Flow 1 · gateway events</text>
+<text x="90" y="563.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.3" fill="#0F172A" font-weight="normal" text-anchor="start">mqtt in secmon/+/events -&gt; normalise-gw</text>
+<text x="90" y="583.3" font-family="Segoe UI, Arial, sans-serif" font-size="14.3" fill="#0F172A" font-weight="normal" text-anchor="start">-&gt; InfluxDB secvevents</text>
+<text x="90" y="603.6" font-family="Segoe UI, Arial, sans-serif" font-size="14.3" fill="#0F172A" font-weight="normal" text-anchor="start">-&gt; rule-bruteforce: 5 events / 60 s window</text>
+<text x="90" y="623.9" font-family="Segoe UI, Arial, sans-serif" font-size="14.3" fill="#0F172A" font-weight="normal" text-anchor="start">-&gt; alert auth-bruteforce (high)</text>
+<rect x="645" y="495" width="545" height="235" rx="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<text x="665" y="529.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#0F766E" font-weight="bold" text-anchor="start">Flow 2 · nginx log tail</text>
+<text x="665" y="563.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.3" fill="#0F172A" font-weight="normal" text-anchor="start">tail C:\IoT\nginx\logs\onem2m.json</text>
+<text x="665" y="583.3" font-family="Segoe UI, Arial, sans-serif" font-size="14.3" fill="#0F172A" font-weight="normal" text-anchor="start">-&gt; classify-cse: 403 no rsc -&gt; cse_origin_mismatch;</text>
+<text x="665" y="603.6" font-family="Segoe UI, Arial, sans-serif" font-size="14.3" fill="#0F172A" font-weight="normal" text-anchor="start">4103 -&gt; cse_denied</text>
+<text x="665" y="623.9" font-family="Segoe UI, Arial, sans-serif" font-size="14.3" fill="#0F172A" font-weight="normal" text-anchor="start">-&gt; InfluxDB secvevents + dashboard</text>
+<rect x="1220" y="495" width="545" height="235" rx="12" fill="#FFFFFF" stroke="#B45309" stroke-width="2.2"/>
+<text x="1240" y="529.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#B45309" font-weight="bold" text-anchor="start">Flow 3 · Mobius notify</text>
+<text x="1240" y="563.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.3" fill="#0F172A" font-weight="normal" text-anchor="start">http in POST /onem2m/notify</text>
+<text x="1240" y="583.3" font-family="Segoe UI, Arial, sans-serif" font-size="14.3" fill="#0F172A" font-weight="normal" text-anchor="start">-&gt; acp-watch: net != 0 -&gt; alert acp-changed</text>
+<text x="1240" y="603.6" font-family="Segoe UI, Arial, sans-serif" font-size="14.3" fill="#0F172A" font-weight="normal" text-anchor="start">(critical, 3 s cooldown)</text>
+<text x="1240" y="623.9" font-family="Segoe UI, Arial, sans-serif" font-size="14.3" fill="#0F172A" font-weight="normal" text-anchor="start">-&gt; InfluxDB alerts</text>
+<rect x="1795" y="495" width="545" height="235" rx="12" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>
+<text x="1815" y="529.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#1D4ED8" font-weight="bold" text-anchor="start">Flow 4 · telemetry</text>
+<text x="1815" y="563.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.3" fill="#0F172A" font-weight="normal" text-anchor="start">mqtt in campus/+/telemetry -&gt; count rate</text>
+<text x="1815" y="583.3" font-family="Segoe UI, Arial, sans-serif" font-size="14.3" fill="#0F172A" font-weight="normal" text-anchor="start">-&gt; zscore (Welford, baseline&gt;=5, z&gt;3 -&gt; rate-anomaly)</text>
+<text x="1815" y="603.6" font-family="Segoe UI, Arial, sans-serif" font-size="14.3" fill="#0F172A" font-weight="normal" text-anchor="start">-&gt; implausible-value (&lt;-10 or &gt;60 C)</text>
+<text x="1815" y="623.9" font-family="Segoe UI, Arial, sans-serif" font-size="14.3" fill="#0F172A" font-weight="normal" text-anchor="start">-&gt; physical-tamper (debounce 60 s)</text>
+<text x="1815" y="644.2" font-family="Segoe UI, Arial, sans-serif" font-size="14.3" fill="#0F172A" font-weight="normal" text-anchor="start">-&gt; InfluxDB telemetry + rates + alerts</text>
+<rect x="40" y="780" width="2320" height="250" rx="18" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.4"/>
+<text x="62" y="816.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#16A34A" font-weight="bold" text-anchor="start">PART C · STORAGE &amp; VISIBILITY</text>
+<rect x="70" y="825" width="700" height="180" rx="12" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+<text x="90" y="859.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#6D28D9" font-weight="bold" text-anchor="start">InfluxDB :8086 — bucket security (30 d)</text>
+<text x="90" y="893.0" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">measurements: telemetry (tags device; fields temp_c, humidity,</text>
+<text x="90" y="914.3" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">distance_cm, ir, tamper, state) · rates · alerts (rule, severity,</text>
+<text x="90" y="935.6" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">source, detail) · secvevents (type, source, identity, detail)</text>
+<rect x="800" y="825" width="700" height="180" rx="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<text x="820" y="859.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#0F766E" font-weight="bold" text-anchor="start">Grafana :3000 — 9 panels + RBAC</text>
+<text x="820" y="893.0" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">auth failures / access denials / recent alerts / temperature /</text>
+<text x="820" y="914.3" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">presence-distance / message rate / device inventory /</text>
+<text x="820" y="935.6" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">cert expiry / security event feed</text>
+<text x="820" y="956.9" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">secadmin Admin; operator &amp; auditor Viewer (edit -&gt; 403)</text>
+<rect x="1530" y="825" width="790" height="180" rx="12" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>
+<text x="1550" y="859.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#1D4ED8" font-weight="bold" text-anchor="start">Custom dashboard :8090 + MySQL Workbench</text>
+<text x="1550" y="893.0" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">dashboard reads MySQL views + InfluxDB + nginx log + TCP probes</text>
+<text x="1550" y="914.3" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">refresh 1 s; banner: SYSTEM SECURE / WARNING / TAMPER-ROGUE /</text>
+<text x="1550" y="935.6" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">NO FRESH TELEMETRY</text>
+<text x="1550" y="956.9" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">Workbench queries v_sensor_latest / v_sensor_telemetry</text>
+<rect x="40" y="1040" width="2320" height="700" rx="18" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.4"/>
+<text x="62" y="1076.0" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#DC2626" font-weight="bold" text-anchor="start">PART D · INCIDENT RESPONSE / REVOCATION DRILL — sequence of actions (NIST SP 800-61r2)</text>
+<rect x="70" y="1155" width="545" height="250" rx="12" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.2"/>
+<text x="90" y="1189.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#B91C1C" font-weight="bold" text-anchor="start">1 · Revoke cert</text>
+<text x="90" y="1223.0" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">On laptop with CA offline:</text>
+<text x="90" y="1244.3" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">openssl ca -config ca.cnf</text>
+<text x="90" y="1265.6" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">  -revoke sensor02.crt</text>
+<text x="90" y="1286.9" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">-&gt; index.txt marked R</text>
+<text x="90" y="1308.2" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">(CA private key needed)</text>
+<rect x="645" y="1155" width="545" height="250" rx="12" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.2"/>
+<text x="665" y="1189.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#B91C1C" font-weight="bold" text-anchor="start">2 · Generate CRL</text>
+<text x="665" y="1223.0" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">openssl ca -config ca.cnf</text>
+<text x="665" y="1244.3" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">  -gencrl -out crl.pem</text>
+<text x="665" y="1265.6" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">CRL number increments</text>
+<text x="665" y="1286.9" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">contains serial of sensor02</text>
+<rect x="1220" y="1155" width="545" height="250" rx="12" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+<text x="1240" y="1189.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#6D28D9" font-weight="bold" text-anchor="start">3 · Deploy to Mosquitto</text>
+<text x="1240" y="1223.0" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">scp crl.pem -&gt; VM /tmp</text>
+<text x="1240" y="1244.3" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">sudo cp -&gt; /etc/mosquitto/certs/</text>
+<text x="1240" y="1265.6" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">  crl.pem (chmod 644)</text>
+<text x="1240" y="1286.9" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">sudo systemctl restart</text>
+<text x="1240" y="1308.2" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">  mosquitto</text>
+<rect x="1795" y="1155" width="545" height="250" rx="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<text x="1815" y="1189.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#0F766E" font-weight="bold" text-anchor="start">4 · Deploy to nginx</text>
+<text x="1815" y="1223.0" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">copy crl.pem to</text>
+<text x="1815" y="1244.3" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">C:\IoT\nginx\conf\pki\crl.pem</text>
+<text x="1815" y="1265.6" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">nginx -s reload</text>
+<text x="1815" y="1286.9" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">(ssl_crl now checks new CRL)</text>
+<rect x="70" y="1440" width="545" height="250" rx="12" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.2"/>
+<text x="90" y="1474.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#B91C1C" font-weight="bold" text-anchor="start">5 · Test rejected identity</text>
+<text x="90" y="1508.0" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">mosquitto_pub with sensor02 cert</text>
+<text x="90" y="1529.3" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">-&gt; Error: connection lost (rc 7)</text>
+<text x="90" y="1550.6" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">https request with sensor02 cert</text>
+<text x="90" y="1571.9" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">-&gt; nginx HTTP 400</text>
+<text x="90" y="1593.2" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">Event logs: mqtt_tls_fail / TLS alert</text>
+<rect x="645" y="1440" width="545" height="250" rx="12" fill="#FFFFFF" stroke="#15803D" stroke-width="2.2"/>
+<text x="665" y="1474.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#15803D" font-weight="bold" text-anchor="start">6 · Verify healthy identity</text>
+<text x="665" y="1508.0" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">sensor01 still works:</text>
+<text x="665" y="1529.3" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">MQTT publish OK · nginx 200 / RSC 2000</text>
+<text x="665" y="1550.6" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">Mobius data continues</text>
+<text x="665" y="1571.9" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">No collateral impact on other devices</text>
+<rect x="1220" y="1440" width="545" height="250" rx="12" fill="#FFFFFF" stroke="#B45309" stroke-width="2.2"/>
+<text x="1240" y="1474.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#B45309" font-weight="bold" text-anchor="start">7 · Contain / eradicate</text>
+<text x="1240" y="1508.0" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">Delete Mobius AE sensor02</text>
+<text x="1240" y="1529.3" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">-&gt; RSC 2002 Deleted</text>
+<text x="1240" y="1550.6" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">Delete ACP acp-sensor02</text>
+<text x="1240" y="1571.9" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">-&gt; RSC 2002</text>
+<text x="1240" y="1593.2" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">(optional) ufw deny old device IP</text>
+<rect x="1795" y="1440" width="545" height="250" rx="12" fill="#FFFFFF" stroke="#15803D" stroke-width="2.2"/>
+<text x="1815" y="1474.0" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#15803D" font-weight="bold" text-anchor="start">8 · Recover with new ID</text>
+<text x="1815" y="1508.0" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">Issue sensor02b cert (CA)</text>
+<text x="1815" y="1529.3" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">Create AE sensor02b, container,</text>
+<text x="1815" y="1550.6" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">ACP attach, POST CIN -&gt; RSC 2001</text>
+<text x="1815" y="1571.9" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0F172A" font-weight="normal" text-anchor="start">Verify reads/notifications work</text>
+<polyline points="615,1275 645,1275" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-334155)"/>
+<polyline points="1190,1275 1220,1275" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-334155)"/>
+<polyline points="1765,1275 1795,1275" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-334155)"/>
+<polyline points="615,1560 645,1560" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-334155)"/>
+<polyline points="1190,1560 1220,1560" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-334155)"/>
+<polyline points="1765,1560 1795,1560" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-334155)"/>
+<text x="62" y="1118.0" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">Phases: Preparation -&gt; Detection &amp; Analysis -&gt; Containment -&gt; Eradication -&gt; Recovery -&gt; Lessons learned. Result: revoked identity blocked in &lt;1 s; service restored with sensor02b.</text>
+</svg>
