@@ -474,9 +474,7 @@ add_para('Standard and justification. This applies PDPA 2010 review, MTSFB safet
          'data minimisation. Storing raw distance or images was rejected as invasive; software-only alarms were '
          'rejected because a network outage would silence them. Minimising data removes most privacy obligations, and '
          'local indicators stay safe offline. Residual risk: retention is not yet automated (Section 7).')
-add_figure(os.path.join(FIG, 'fig5_security_events.png'),
-           'Figure 5.1 — Running-system evidence: ACL denials (mqtt_acl_deny), security event feed, certificate '
-           'inventory (sensor02 REVOKED, sensor02b active) and device inventory (Lab 7 Grafana).', width_in=6.3)
+add_para('Running-system screenshots for these controls are provided in Appendix C (Figure C.1).')
 
 # =====================================================================
 # SECTION 6 — IMPLEMENTATION AND VERIFICATION
@@ -664,6 +662,27 @@ for ref in [
     p.paragraph_format.first_line_indent = Cm(-0.6)
     for r in p.runs:
         r.font.size = Pt(9.5); r.font.name = 'Arial'
+
+# =====================================================================
+# APPENDIX C — TEST LOGS AND SCREENSHOTS
+# =====================================================================
+page_break()
+doc.add_heading('Appendix C: Test Logs and Screenshots', level=1)
+add_para('This appendix holds the running-system screenshots referenced from Sections 5 and 6. Figure 3.1 '
+         '(Lab 1 baseline evidence) remains in Section 3 because the baseline findings table requires the original '
+         'capture evidence alongside it. Test logs and configuration files are referenced in Appendix B and in '
+         'docs/labs/.')
+add_figure(os.path.join(FIG, 'fig5_security_events.png'),
+           'Figure C.1 — Security events and inventory (Lab 7 Grafana): mqtt_acl_deny, security event feed, '
+           'certificate inventory (sensor02 REVOKED, sensor02b active) and device inventory.', width_in=6.3)
+add_figure(os.path.join(FIG, 'fig6_attack_panels.png'),
+           'Figure C.2 — Attack-and-detect evidence (Lab 7, 16 December 2026): recent alerts, authentication '
+           'failures, access denials and message rate per device.', width_in=6.3)
+add_figure(os.path.join(FIG, 'fig_grafana_dashboard.png'),
+           'Figure C.3 — Grafana dashboard “grp3 IoT Security Centre” captured live on 30 December 2026.', width_in=6.3)
+add_figure(os.path.join(FIG, 'fig_custom_dashboard.png'),
+           'Figure C.4 — Custom dashboard (http://127.0.0.1:8090) captured live: sensor01 31.4 °C / 58.0 % / 52.8 cm '
+           '/ IR CLEAR / SECURE, service health, alerts, gateway events and recent readings.', width_in=5.9)
 
 doc.core_properties.title = 'ZeroTrustGuard — IIB20804 Mini Project Report (Sections 3, 5, 6, 7)'
 doc.core_properties.author = 'Nik Muhammad Aiman Hakimi bin Marzuki (Group 3)'
