@@ -354,9 +354,18 @@ add_para('The baseline failed all three Zero-Trust principles: no explicit verif
          'removal. Lab 4 hardened the gateway with ufw, key-only SSH, fail2ban and loopback-only services. Lab 5 added '
          'ACPs, nginx origin binding and TLS 8443. Section 6 re-tests each control. No baseline finding remains open; '
          'residual risks are in Section 7.')
-add_figure(os.path.join(FIG, 'fig3_lab1_placeholder.png'),
-           'Figure 3.1 — Lab 1 baseline evidence F1–F7. Replace the labelled slots with the original screenshots '
-           '(files listed in Table 3.1).', width_in=6.2)
+add_para('The original Lab 1 screenshot files were not recoverable after the testbed was hardened, so F1-F3 were '
+         're-captured on an isolated insecure Mosquitto listener (port 1883, anonymous, plaintext) as shown in Figures '
+         '3.1 and 3.2. Figure 3.3 holds the remaining evidence slots for F4-F7.')
+add_figure(os.path.join(FIG, 'fig3_F1F3_anonymous_injection.png'),
+           'Figure 3.1 - Lab 1 baseline behaviour re-captured (F1 and F3): an anonymous subscriber receives telemetry '
+           '(top) and anyone can publish a fake reading to campus/sensor01/telemetry (bottom).', width_in=6.2)
+add_figure(os.path.join(FIG, 'fig3_F2_plaintext_wireshark.png'),
+           'Figure 3.2 - Lab 1 baseline behaviour re-captured (F2): plaintext MQTT PUBLISH captured in Wireshark '
+           '(filter tcp.port == 1883) showing the readable JSON payload.', width_in=6.3)
+add_figure(os.path.join(FIG, 'fig3_F4_F7_placeholder.png'),
+           'Figure 3.3 - Lab 1 evidence F4-F7 (slots to be inserted: spoof_origin.png, nmap_gateway.txt / '
+           'nmap_server.txt, sketch_review.png, conf_json.png).', width_in=6.2)
 
 # =====================================================================
 # SECTION 5 — RECOMMENDED MITIGATIONS AND DESIGN DECISIONS
@@ -668,9 +677,9 @@ for ref in [
 # =====================================================================
 page_break()
 doc.add_heading('Appendix C: Test Logs and Screenshots', level=1)
-add_para('This appendix holds the running-system screenshots referenced from Sections 5 and 6. Figure 3.1 '
-         '(Lab 1 baseline evidence) remains in Section 3 because the baseline findings table requires the original '
-         'capture evidence alongside it. Test logs and configuration files are referenced in Appendix B and in '
+add_para('This appendix holds the running-system screenshots referenced from Sections 5 and 6. Figures 3.1-3.3 '
+         '(Lab 1 baseline evidence and re-captures) remain in Section 3 because the baseline findings table requires '
+         'the capture evidence alongside it. Test logs and configuration files are referenced in Appendix B and in '
          'docs/labs/.')
 add_figure(os.path.join(FIG, 'fig5_security_events.png'),
            'Figure C.1 — Security events and inventory (Lab 7 Grafana): mqtt_acl_deny, security event feed, '
@@ -683,6 +692,10 @@ add_figure(os.path.join(FIG, 'fig_grafana_dashboard.png'),
 add_figure(os.path.join(FIG, 'fig_custom_dashboard.png'),
            'Figure C.4 — Custom dashboard (http://127.0.0.1:8090) captured live: sensor01 31.4 °C / 58.0 % / 52.8 cm '
            '/ IR CLEAR / SECURE, service health, alerts, gateway events and recent readings.', width_in=5.9)
+add_figure(os.path.join(FIG, 'figC5_recapture_setup_cleanup.png'),
+           'Figure C.5 — Lab 1 re-capture method and cleanup: temporary anonymous Mosquitto listener on port 1883 on '
+           'the gateway VM (left) and verification that the production broker remains active on 8883/8884 after '
+           'cleanup (right).', width_in=6.3)
 
 doc.core_properties.title = 'ZeroTrustGuard — IIB20804 Mini Project Report (Sections 3, 5, 6, 7)'
 doc.core_properties.author = 'Nik Muhammad Aiman Hakimi bin Marzuki (Group 3)'
